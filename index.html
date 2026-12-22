@@ -93,8 +93,11 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Toast Notification Container -->
-  <div id="toast-container"
+  <!-- <div id="toast-container"
     class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none">
+  </div> -->
+  <div id="toast-container"
+    class="fixed bottom-24 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none">
   </div>
 
   <!-- Top Announcement / Prototype Context Bar -->
@@ -1565,7 +1568,9 @@
         <div>
           <h4 class="font-heading font-bold text-sm text-softGold mb-3">Kontak Resmi</h4>
           <ul class="space-y-2 text-xs text-white/80">
-            <li>WhatsApp CS: +62 812-0000-0000 (Contoh)</li>
+            <!-- <li>WhatsApp CS: +62 812-0000-0000 (Contoh)</li> -->
+            <li><button type="button" onclick="trackWhatsAppClick('Footer', 'Kontak Resmi')"
+                class="hover:text-softGold text-left">WhatsApp CS: +62 812-0000-0000 (Contoh)</button></li>
             <li>Email: info@amirahtour.id (Contoh)</li>
             <li>Jam Layanan: Senin–Sabtu, 09.00–17.00 WIB</li>
           </ul>
@@ -1974,7 +1979,12 @@
         }
       });
 
+      //   window.scrollTo({ top: 0, behavior: 'smooth' });
+      //   if (viewId === 'crm') renderAllCrm();
+      // }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      const fwa = document.getElementById('floating-wa-btn');
+      if (fwa) fwa.classList.toggle('hidden', viewId === 'crm');
       if (viewId === 'crm') renderAllCrm();
     }
 
@@ -2403,11 +2413,22 @@
       addAudit('LEAD', `Lead ID ${leadId} masuk (Haji Khusus: ${program}, ${pax} jamaah, ${plan}) oleh ${name}.`);
       const box = document.getElementById('haji-confirm');
       box.classList.remove('hidden');
+      // box.innerHTML = `
+      //   <div class="font-bold text-deepEmerald">Inquiry Haji Khusus Dicatat (${escapeHtml(leadId)})</div>
+      //   <p class="mt-1 mb-2">Data masuk ke CRM secara real-time (${escapeHtml(pax)} jamaah • ${escapeHtml(plan)}).</p>
+      //   <button type="button" onclick="switchView('crm'); switchCrmTab('leads')" class="w-full bg-deepEmerald text-white font-semibold py-2 rounded-lg">Buka Pipeline CRM →</button>
+      // `;
+      // showToast(`Inquiry Haji Khusus tercatat (${leadId})`, 'success');
       box.innerHTML = `
         <div class="font-bold text-deepEmerald">Inquiry Haji Khusus Dicatat (${escapeHtml(leadId)})</div>
         <p class="mt-1 mb-2">Data masuk ke CRM secara real-time (${escapeHtml(pax)} jamaah • ${escapeHtml(plan)}).</p>
+        <button type="button" id="haji-wa-btn" class="w-full bg-emeraldBrand text-white font-semibold py-2 rounded-lg mb-2">Lanjut Chat WhatsApp (${escapeHtml(leadId)})</button>
         <button type="button" onclick="switchView('crm'); switchCrmTab('leads')" class="w-full bg-deepEmerald text-white font-semibold py-2 rounded-lg">Buka Pipeline CRM →</button>
       `;
+      const hajiWaBtn = document.getElementById('haji-wa-btn');
+      if (hajiWaBtn) {
+        hajiWaBtn.addEventListener('click', () => trackWhatsAppClick(leadId, program));
+      }
       showToast(`Inquiry Haji Khusus tercatat (${leadId})`, 'success');
       e.target.reset();
     }
@@ -2448,11 +2469,22 @@
       addAudit('LEAD', `Lead ID ${leadId} masuk (Visa: ${vType}, ${detailText}) oleh ${name}.`);
       const box = document.getElementById('visa-confirm');
       box.classList.remove('hidden');
+      // box.innerHTML = `
+      //   <div class="font-bold text-deepEmerald">Inquiry Visa Dicatat (${escapeHtml(leadId)})</div>
+      //   <p class="mt-1 mb-2">Petugas Visa akan menindaklanjuti berdasarkan estimasi proses terbaru (${escapeHtml(detailText)}).</p>
+      //   <button type="button" onclick="switchView('crm'); switchCrmTab('leads')" class="w-full bg-deepEmerald text-white font-semibold py-2 rounded-lg">Buka Pipeline CRM →</button>
+      // `;
+      // showToast(`Inquiry Visa tercatat (${leadId})`, 'success');
       box.innerHTML = `
         <div class="font-bold text-deepEmerald">Inquiry Visa Dicatat (${escapeHtml(leadId)})</div>
         <p class="mt-1 mb-2">Petugas Visa akan menindaklanjuti berdasarkan estimasi proses terbaru (${escapeHtml(detailText)}).</p>
+        <button type="button" id="visa-wa-btn" class="w-full bg-emeraldBrand text-white font-semibold py-2 rounded-lg mb-2">Lanjut Chat WhatsApp (${escapeHtml(leadId)})</button>
         <button type="button" onclick="switchView('crm'); switchCrmTab('leads')" class="w-full bg-deepEmerald text-white font-semibold py-2 rounded-lg">Buka Pipeline CRM →</button>
       `;
+      const visaWaBtn = document.getElementById('visa-wa-btn');
+      if (visaWaBtn) {
+        visaWaBtn.addEventListener('click', () => trackWhatsAppClick(leadId, vType));
+      }
       showToast(`Inquiry Visa tercatat (${leadId})`, 'success');
       e.target.reset();
     }
@@ -3065,6 +3097,65 @@
       renderAuditLogs();
     }
 
+    const WA_CONFIG = {
+      enableLiveRedirect: false, // Ubah ke true saat nomor resmi sudah siap tayang
+      numbers: {
+        umum: '6281200000000', // Nomor CS Jamaah (Umrah, Haji Khusus, Visa)
+        agen: '6281200000000'  // Nomor CS Keagenan
+      }
+    };
+
+    const WA_VIEW_LABELS = {
+      home: 'Umrah, Haji Khusus, atau Visa',
+      umrah: 'Paket Umrah',
+      'umrah-detail': 'Paket Umrah',
+      haji: 'Haji Khusus',
+      visa: 'Layanan Visa',
+      tentang: 'profil & layanan PT Amirah Indonesia Tour',
+      agen: 'Kemitraan Agen'
+    };
+
+    function getWaChannel(ref, context) {
+      const combined = `${ref} ${context}`;
+      return /\b(agen|keagenan)\b/i.test(combined) ? 'agen' : 'umum';
+    }
+
+    function buildWaMessage(ref, context) {
+      const channel = getWaChannel(ref, context);
+      const label = context === 'umrah-detail'
+        ? (umrahPackages.find(p => p.id === state.activePkgId)?.name || 'Paket Umrah')
+        : (WA_VIEW_LABELS[context] || context);
+
+      if (channel === 'agen') {
+        return "Assalamu'alaikum Admin Keagenan Amirah Tour, saya ingin bertanya seputar program Kemitraan Agen.";
+      }
+      if (/^LD-/i.test(ref)) {
+        return `Assalamu'alaikum Amirah Tour, saya baru mengirim formulir dengan ID ${ref} untuk ${label}. Mohon informasi lebih lanjut.`;
+      }
+      if (!label || ['Beranda', 'Kontak Resmi', 'crm'].includes(label)) {
+        return "Assalamu'alaikum Amirah Tour, saya ingin berkonsultasi mengenai layanan Umrah, Haji Khusus, atau Visa.";
+      }
+      return `Assalamu'alaikum Amirah Tour, saya ingin berkonsultasi mengenai ${label}.`;
+    }
+
+    function trackWhatsAppClick(ref, context) {
+      state.waClicks++;
+      addAudit('WA_CLICK', `Klik tombol WhatsApp dicatat sebagai event minat (${ref} — ${context}).`);
+      if (state.activeView === 'crm') renderKpis();
+
+      if (WA_CONFIG.enableLiveRedirect) {
+        const channel = getWaChannel(ref, context);
+        const phone = WA_CONFIG.numbers[channel];
+        const msg = encodeURIComponent(buildWaMessage(ref, context));
+        window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        showToast('Membuka WhatsApp resmi...', 'success');
+      } else {
+        showToast('Simulasi klik WhatsApp dicatat sebagai event minat (belum membuka nomor asli).', 'warn');
+      }
+    }
+
+
+
     // ---------------------------------------------------------
     // INITIALIZE PAGE
     // ---------------------------------------------------------
@@ -3076,6 +3167,16 @@
     renderVisaCatalog();
     renderAllCrm();
   </script>
+
+  <button id="floating-wa-btn" type="button" onclick="trackWhatsAppClick('Floating Button', state.activeView)"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-emeraldBrand hover:bg-deepEmerald text-white text-sm font-semibold px-4 py-3 rounded-full shadow-lg border border-softGold/40 transition"
+    aria-label="Chat WhatsApp Resmi">
+    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1 -5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1 -1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0 -3.48-8.413Z" />
+    </svg>
+    <span class="hidden sm:inline">WhatsApp Resmi</span>
+  </button>
 </body>
 
 </html>
