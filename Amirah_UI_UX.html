@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Amirah Indonesia Tour — Umrah, Haji Khusus & Visa Services</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepEmerald: '#0B3D32',
+            emeraldBrand: '#087A58',
+            softGold: '#C8A96B',
+            warmWhite: '#FAFAF7',
+            lightGreen: '#EFF5F0',
+            charcoal: '#242B27',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FAFAF7;
+      color: #242B27;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Subtle Islamic geometric pattern overlay */
+    .geo-pattern {
+      background-image: radial-gradient(rgba(200, 169, 107, 0.16) 1px, transparent 1px),
+        radial-gradient(rgba(200, 169, 107, 0.10) 1px, #0B3D32 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hide scrollbar for horizontal nav pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"
+    class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none">
+  </div>
+
+  <!-- Top Announcement / Prototype Context Bar -->
+  <div class="bg-deepEmerald text-white/90 text-xs py-2 px-4 border-b border-softGold/25">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-softGold"></span>
+        <!-- <span>Prototipe UI/UX <strong>PT Amirah Indonesia Tour</strong> — Data contoh untuk simulasi alur sistem (Lead -->
+        <span><strong>PT Amirah Indonesia Tour</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline text-white/60">UTM Aktif:</span>
+        <span id="active-utm-badge"
+          class="bg-white/10 border border-softGold/40 text-softGold px-2 py-0.5 rounded-full font-medium">direct /
+          organic</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-warmWhite/95 backdrop-blur border-b border-emeraldBrand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <button onclick="switchView('home')" class="flex items-center gap-3 text-left group">
+          <div
+            class="w-10 h-10 rounded-xl bg-deepEmerald flex items-center justify-center border border-softGold/60 shadow-sm group-hover:scale-105 transition">
+            <svg class="w-6 h-6 text-softGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-heading font-extrabold text-deepEmerald text-lg leading-none tracking-tight">AMIRAH</div>
+            <div class="text-[10px] font-medium text-emeraldBrand tracking-wider uppercase mt-0.5">PT Amirah Indonesia
+              Tour</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button onclick="switchView('home')" data-nav="home"
+            class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-deepEmerald bg-lightGreen transition">Beranda</button>
+          <button onclick="switchView('umrah')" data-nav="umrah"
+            class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-charcoal/80 hover:text-deepEmerald hover:bg-lightGreen transition">Paket
+            Umrah</button>
+          <button onclick="switchView('haji')" data-nav="haji"
+            class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-charcoal/80 hover:text-deepEmerald hover:bg-lightGreen transition">Haji
+            Khusus</button>
+          <button onclick="switchView('visa')" data-nav="visa"
+            class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-charcoal/80 hover:text-deepEmerald hover:bg-lightGreen transition">Visa
+            Services</button>
+          <button onclick="switchView('tentang')" data-nav="tentang"
+            class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-charcoal/80 hover:text-deepEmerald hover:bg-lightGreen transition">Tentang</button>
+          <button onclick="switchView('agen')" data-nav="agen"
+            class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-charcoal/80 hover:text-deepEmerald hover:bg-lightGreen transition">Kemitraan
+            Agen</button>
+          <button onclick="switchView('crm')" data-nav="crm"
+            class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-emeraldBrand border border-emeraldBrand/25 hover:bg-emeraldBrand/10 transition flex items-center gap-1.5 ml-1">
+            <span class="w-2 h-2 rounded-full bg-emeraldBrand animate-pulse"></span>
+            Demo Sistem / CRM
+          </button>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2">
+          <button onclick="openConsultShortcut()"
+            class="hidden sm:inline-flex items-center gap-2 bg-emeraldBrand hover:bg-deepEmerald text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            Konsultasi
+          </button>
+          <button onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-xl border border-emeraldBrand/15 bg-white text-deepEmerald"
+            aria-label="Buka menu">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu"
+      class="hidden lg:hidden border-t border-emeraldBrand/10 bg-white px-4 py-3 space-y-1.5 shadow-lg">
+      <button onclick="switchView('home'); toggleMobileMenu()" data-mobile-nav="home"
+        class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-deepEmerald bg-lightGreen">Beranda</button>
+      <button onclick="switchView('umrah'); toggleMobileMenu()" data-mobile-nav="umrah"
+        class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-lightGreen">Paket
+        Umrah</button>
+      <button onclick="switchView('haji'); toggleMobileMenu()" data-mobile-nav="haji"
+        class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-lightGreen">Haji
+        Khusus</button>
+      <button onclick="switchView('visa'); toggleMobileMenu()" data-mobile-nav="visa"
+        class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-lightGreen">Visa
+        Services</button>
+      <button onclick="switchView('tentang'); toggleMobileMenu()" data-mobile-nav="tentang"
+        class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-lightGreen">Tentang
+      </button>
+      <button onclick="switchView('agen'); toggleMobileMenu()" data-mobile-nav="agen"
+        class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-charcoal hover:bg-lightGreen">Kemitraan
+        Agen</button>
+      <button onclick="switchView('crm'); toggleMobileMenu()" data-mobile-nav="crm"
+        class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-emeraldBrand border border-emeraldBrand/25 bg-emeraldBrand/5">Demo
+        Sistem / CRM & Portal Agen</button>
+      <button onclick="openConsultShortcut(); toggleMobileMenu()"
+        class="w-full mt-2 bg-emeraldBrand text-white font-semibold py-3 rounded-xl text-sm">Konsultasi Paket
+        Sekarang</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-grow">
+
+    <!-- ==================== VIEW 1: BERANDA (HOME) ==================== -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero Section -->
+      <div class="relative bg-deepEmerald geo-pattern text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div
+                class="inline-flex items-center gap-2 bg-white/10 border border-softGold/40 text-softGold text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                <span>Umrah • Haji Khusus • Visa Services</span>
+              </div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                Perjalanan Ibadah Nyaman, Transparan, & Terencana Bersama <span class="text-softGold">Amirah</span>
+              </h1>
+              <p class="text-white/80 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Informasi paket lengkap dengan rincian hotel, maskapai, jadwal, serta konsultasi langsung yang tercatat
+                rapi agar setiap rencana ibadah Anda ditangani dengan penuh amanah.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="openConsultShortcut()"
+                  class="bg-emeraldBrand hover:bg-emerald-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/20 transition flex items-center justify-center gap-2">
+                  <span>Konsultasi Paket Umrah</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+                <button onclick="switchView('umrah')"
+                  class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+                  Lihat Paket & Jadwal
+                </button>
+              </div>
+              <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/75">
+                <span class="flex items-center gap-1.5"><span class="text-softGold">✓</span> Harga & fasilitas
+                  transparan</span>
+                <span class="flex items-center gap-1.5"><span class="text-softGold">✓</span> Pembayaran hanya ke
+                  rekening resmi PT</span>
+                <span class="flex items-center gap-1.5"><span class="text-softGold">✓</span> Pendampingan konsultasi
+                  responsif</span>
+              </div>
+            </div>
+
+            <!-- Hero Summary Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-white text-charcoal rounded-2xl p-6 shadow-2xl border border-softGold/30">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emeraldBrand">Jadwal Terdekat
+                    (Contoh)</span>
+                  <span id="hero-update-badge"
+                    class="text-[11px] bg-lightGreen text-deepEmerald px-2.5 py-1 rounded-full font-semibold">Update Des
+                    2026</span>
+                </div>
+                <div id="hero-schedule-list" class="space-y-3">
+                  <!-- Populated by JS: renderHeroSchedule() -->
+                </div>
+                <div
+                  class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-charcoal/70">
+                  <span>Butuh bantuan memilih?</span>
+                  <button onclick="trackWhatsAppClick('Hero Card', 'Beranda')"
+                    class="font-semibold text-emeraldBrand hover:underline">Chat WhatsApp Resmi →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Search / Filter Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+        <div class="bg-white rounded-2xl shadow-lg border border-emeraldBrand/10 p-4 sm:p-5">
+          <form onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-semibold text-deepEmerald mb-1">Lini Layanan</label>
+              <select id="qs-line"
+                class="w-full rounded-xl border border-gray-200 bg-lightGreen/50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+                <option value="umrah">Paket Umrah</option>
+                <option value="haji">Haji Khusus</option>
+                <option value="visa">Visa Services</option>
+              </select>
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-semibold text-deepEmerald mb-1">Perkiraan Bulan Keberangkatan</label>
+              <select id="qs-month"
+                class="w-full rounded-xl border border-gray-200 bg-lightGreen/50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+                <option value="all">Semua Bulan Tersedia</option>
+                <option value="2027-02">Februari 2027</option>
+                <option value="2027-04">April 2027</option>
+                <option value="2027-05">Mei 2027</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit"
+                class="w-full bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                Cari Layanan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Partner Airlines Strip (ref: payungmadinah.id maskapai strip) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <p class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal/50 mb-4">Maskapai
+          Penerbangan Mitra Perjalanan</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Saudia Airlines</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Garuda Indonesia</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Turkish Airlines</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Qatar Airways</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Oman Air</span>
+        </div>
+      </div>
+
+      <!-- 3 Lini Bisnis Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Layanan Kami</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Pilihan Perjalanan Ibadah & Layanan
+            Resmi</h2>
+          <p class="text-sm text-charcoal/70 mt-2">Temukan program Umrah, Haji Khusus, dan pengurusan visa dengan
+            informasi transparan serta pendampingan tim kami.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 hover:border-softGold transition shadow-sm flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-deepEmerald">Paket Umrah</h3>
+            <p class="text-sm text-charcoal/75 mt-2 flex-grow">Katalog paket lengkap dengan harga per tipe kamar, hotel
+              Makkah & Madinah, maskapai, itinerary, dan status ketersediaan.</p>
+            <button onclick="switchView('umrah')"
+              class="mt-5 text-sm font-semibold text-emeraldBrand hover:text-deepEmerald flex items-center gap-1">Jelajahi
+              Paket Umrah →</button>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 hover:border-softGold transition shadow-sm flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-deepEmerald">Haji Khusus</h3>
+            <p class="text-sm text-charcoal/75 mt-2 flex-grow">Informasi program, tahapan pendaftaran, komponen biaya
+              transparan, serta konsultasi khusus bersama tim pembimbing.</p>
+            <button onclick="switchView('haji')"
+              class="mt-5 text-sm font-semibold text-emeraldBrand hover:text-deepEmerald flex items-center gap-1">Pelajari
+              Haji Khusus →</button>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 hover:border-softGold transition shadow-sm flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-deepEmerald">Visa Services</h3>
+            <p class="text-sm text-charcoal/75 mt-2 flex-grow">Katalog layanan visa dengan pemisahan biaya jasa & biaya
+              resmi, daftar dokumen, serta estimasi proses yang transparan.</p>
+            <button onclick="switchView('visa')"
+              class="mt-5 text-sm font-semibold text-emeraldBrand hover:text-deepEmerald flex items-center gap-1">Lihat
+              Layanan Visa →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Umrah Packages -->
+      <div class="bg-lightGreen/70 border-y border-emeraldBrand/10 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Pilihan Terbaik</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Paket Umrah Unggulan</h2>
+            </div>
+            <button onclick="switchView('umrah')"
+              class="text-sm font-semibold text-emeraldBrand hover:text-deepEmerald">Lihat Semua Paket →</button>
+          </div>
+          <div id="home-featured-packages" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Mengapa Memilih Amirah (ref: dreamtour.co "Keunggulan Kami") -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Keunggulan Kami</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Mengapa Memilih PT Amirah Indonesia
+            Tour?</h2>
+          <p class="text-sm text-charcoal/70 mt-2">Mengutamakan kenyamanan, keterbukaan harga, dan keamanan transaksi di
+            setiap perjalanan ibadah Anda.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V6m0 2v8m0 0v2" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Harga Transparan</div>
+            <p class="text-xs text-charcoal/70 mt-1">Rincian hotel, maskapai, dan biaya tertulis sejak awal, tanpa biaya
+              tersembunyi.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Legalitas Resmi</div>
+            <p class="text-xs text-charcoal/70 mt-1">Terdaftar PPIU No. [No. Izin Resmi] & PIHK No. [No. Izin Resmi]
+              Kementerian Agama RI.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Konsultasi Responsif</div>
+            <p class="text-xs text-charcoal/70 mt-1">Tim pembimbing siap menjawab pertanyaan melalui WhatsApp resmi
+              setiap hari kerja.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Pembayaran Aman</div>
+            <p class="text-xs text-charcoal/70 mt-1">Hanya ke rekening resmi a.n. <strong>PT Amirah Indonesia
+                Tour</strong> — tidak ada rekening pribadi.</p>
+          </div>
+        </div>
+
+        <!-- Testimoni Jamaah (ref: dreamtour.co "Apa Kata Jamaah Kami") -->
+        <div class="bg-lightGreen/60 rounded-3xl p-6 sm:p-10">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Testimoni (Contoh)</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-deepEmerald mt-1">Apa Kata Jamaah Kami</h2>
+            <p class="text-xs text-charcoal/60 mt-2">Kutipan di bawah ini adalah contoh tampilan untuk simulasi — isi
+              dengan testimoni jamaah asli yang telah mendapat persetujuan.</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-softGold text-sm mb-2">★★★★★</div>
+              <p class="text-sm text-charcoal/80 leading-relaxed">"Rincian hotel dan jadwalnya jelas dari awal, jadi
+                keluarga di rumah juga tenang. Pembimbingnya sabar sekali menjawab pertanyaan kami."</p>
+              <div class="mt-4 text-xs font-semibold text-deepEmerald">Jamaah Umrah Syawal (Contoh)</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-softGold text-sm mb-2">★★★★★</div>
+              <p class="text-sm text-charcoal/80 leading-relaxed">"Pembayaran hanya lewat rekening resmi, jadi kami
+                merasa aman. Prosesnya tercatat rapi dari konsultasi sampai keberangkatan."</p>
+              <div class="mt-4 text-xs font-semibold text-deepEmerald">Jamaah Haji Khusus (Contoh)</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-softGold text-sm mb-2">★★★★★</div>
+              <p class="text-sm text-charcoal/80 leading-relaxed">"Paket Umrah Plus Turki-nya sepadan dengan fasilitas
+                yang dijanjikan. Hotel dekat Masjidil Haram seperti yang tertulis di katalog."</p>
+              <div class="mt-4 text-xs font-semibold text-deepEmerald">Jamaah Umrah Plus Turki (Contoh)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galeri Momen Jamaah — Placeholder (ref: galeri manasik payungmadinah & feed Instagram dreamtour.co) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Dokumentasi</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Galeri Momen Jamaah</h2>
+          </div>
+          <button onclick="trackSocialClick('Instagram')"
+            class="text-sm font-semibold text-emeraldBrand hover:text-deepEmerald">Lihat Lebih Banyak di Instagram
+            →</button>
+        </div>
+        <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 inline-block px-3 py-1 rounded-full mb-6">
+          Placeholder — ganti kotak di bawah dengan foto dokumentasi asli jamaah/kantor.</p>
+        <div id="photo-gallery-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Populated by JS: galleryPlaceholders -->
+        </div>
+      </div>
+
+      <!-- Official Social Media Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div
+          class="bg-deepEmerald rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 class="font-heading font-bold text-lg">Terhubung dengan Kanal Resmi Amirah</h3>
+            <p class="text-xs text-white/75 mt-1">Klik ikon di bawah untuk menguji pencatatan <em>analytics event</em>
+              di Audit Log (URL dapat diubah admin dari CMS).</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="trackSocialClick('Instagram')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">Instagram</button>
+            <button onclick="trackSocialClick('Threads')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">Threads</button>
+            <button onclick="trackSocialClick('TikTok')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">TikTok</button>
+            <button onclick="trackSocialClick('Facebook')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">Facebook</button>
+            <button onclick="trackSocialClick('YouTube Official')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">YouTube</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PAKET UMRAH ==================== -->
+    <section id="view-umrah" class="view-section">
+      <div class="bg-deepEmerald text-white py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-xs text-softGold font-semibold uppercase tracking-wider mb-1">Katalog Produk</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Paket Umrah PT Amirah Indonesia Tour</h1>
+          <p class="text-sm text-white/80 mt-1">Pilih paket untuk melihat rincian harga kamar, hotel, itinerary, dan
+            formulir inquiry khusus Umrah.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Filter Bar -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-white p-4 rounded-2xl border border-emeraldBrand/10">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="filterUmrah('all')" data-umrah-filter="all"
+              class="u-filter px-4 py-2 rounded-xl text-xs font-semibold bg-deepEmerald text-white">Semua Paket</button>
+            <button onclick="filterUmrah('9')" data-umrah-filter="9"
+              class="u-filter px-4 py-2 rounded-xl text-xs font-semibold bg-lightGreen text-deepEmerald hover:bg-emeraldBrand/15">9
+              Hari</button>
+            <button onclick="filterUmrah('12')" data-umrah-filter="12"
+              class="u-filter px-4 py-2 rounded-xl text-xs font-semibold bg-lightGreen text-deepEmerald hover:bg-emeraldBrand/15">12
+              Hari</button>
+            <select id="umrah-month-filter" onchange="filterUmrahByMonth(this.value)"
+              aria-label="Filter bulan keberangkatan"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-lightGreen text-deepEmerald border border-emeraldBrand/15 focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+              <option value="all">Semua Bulan</option>
+              <option value="2027-02">Februari 2027</option>
+              <option value="2027-04">April 2027</option>
+              <option value="2027-05">Mei 2027</option>
+            </select>
+          </div>
+          <div class="text-xs text-charcoal/60">Data harga & ketersediaan dapat diperbarui admin tanpa kode</div>
+        </div>
+
+        <div id="umrah-catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2B: DETAIL PAKET UMRAH ==================== -->
+    <section id="view-umrah-detail" class="view-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <button onclick="switchView('umrah')"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldBrand hover:text-deepEmerald mb-5">
+          ← Kembali ke Katalog Umrah
+        </button>
+
+        <div id="umrah-detail-content" class="grid lg:grid-cols-12 gap-8">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HAJI KHUSUS ==================== -->
+    <section id="view-haji" class="view-section">
+      <div class="bg-deepEmerald text-white py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-xs text-softGold font-semibold uppercase tracking-wider mb-1">Lini Bisnis 2</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Program Haji Khusus</h1>
+          <p class="text-sm text-white/80 mt-1">Alur pendaftaran resmi, komponen biaya transparan, dan konsultasi khusus
+            rencana keberangkatan Anda.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid lg:grid-cols-12 gap-8">
+        <!-- Left Info -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
+            <h2 class="font-heading font-bold text-xl text-deepEmerald mb-4">Alur Pendaftaran Haji Khusus</h2>
+            <ol class="space-y-4">
+              <li class="flex gap-3">
+                <span
+                  class="w-7 h-7 rounded-full bg-lightGreen text-emeraldBrand font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <div class="font-semibold text-sm text-deepEmerald">Konsultasi & Validasi Kebutuhan</div>
+                  <p class="text-xs text-charcoal/70 mt-0.5">Tim pembimbing menjelaskan estimasi masa tunggu, program
+                    akomodasi, dan kesiapan dokumen.</p>
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="w-7 h-7 rounded-full bg-lightGreen text-emeraldBrand font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <div class="font-semibold text-sm text-deepEmerald">Pendaftaran Porsi & Verifikasi Berkas</div>
+                  <p class="text-xs text-charcoal/70 mt-0.5">Pengumpulan dokumen identitas dan pendaftaran sesuai
+                    ketentuan resmi yang berlaku.</p>
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="w-7 h-7 rounded-full bg-lightGreen text-emeraldBrand font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <div class="font-semibold text-sm text-deepEmerald">Pembayaran ke Rekening Resmi</div>
+                  <p class="text-xs text-charcoal/70 mt-0.5">Setoran awal dan pelunasan tercatat resmi oleh tim Finance
+                    PT Amirah Indonesia Tour.</p>
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span
+                  class="w-7 h-7 rounded-full bg-lightGreen text-emeraldBrand font-bold text-xs flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <div class="font-semibold text-sm text-deepEmerald">Manasik & Persiapan Keberangkatan</div>
+                  <p class="text-xs text-charcoal/70 mt-0.5">Pendampingan intensif manasik, kesehatan, dan logistik
+                    menjelang keberangkatan.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
+            <h2 class="font-heading font-bold text-xl text-deepEmerald mb-3">Komponen Biaya (Ringkasan)</h2>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-lightGreen/60 border border-emeraldBrand/10">
+                <div class="font-bold text-deepEmerald">Termasuk dalam Program</div>
+                <ul class="mt-2 space-y-1 text-charcoal/75">
+                  <li>• Tiket pesawat PP & akomodasi hotel</li>
+                  <li>• Tenda Maktab & konsumsi selama ibadah</li>
+                  <li>• Bimbingan manasik & pembimbing</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-warmWhite border border-gray-200">
+                <div class="font-bold text-deepEmerald">Belum Termasuk / Sesuai Kondisi</div>
+                <ul class="mt-2 space-y-1 text-charcoal/75">
+                  <li>• Pembuatan/perpanjangan paspor</li>
+                  <li>• Vaksinasi & pemeriksaan kesehatan pribadi</li>
+                  <li>• Kebutuhan pribadi & dam sesuai pilihan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
+            <h2 class="font-heading font-bold text-lg text-deepEmerald mb-3">Pertanyaan Umum (FAQ)</h2>
+            <div class="space-y-2.5 text-sm">
+              <details class="group border border-gray-200 rounded-xl p-3.5">
+                <summary class="font-semibold text-deepEmerald cursor-pointer">Apakah biaya bisa dicicil atau bertahap?
+                </summary>
+                <p class="text-xs text-charcoal/75 mt-2">Skema setoran awal dan pelunasan mengikuti ketentuan
+                  pendaftaran resmi. Tim kami akan menjelaskan rinciannya saat sesi konsultasi.</p>
+              </details>
+              <details class="group border border-gray-200 rounded-xl p-3.5">
+                <summary class="font-semibold text-deepEmerald cursor-pointer">Bagaimana keamanan dana pendaftaran saya?
+                </summary>
+                <p class="text-xs text-charcoal/75 mt-2">Seluruh pembayaran wajib melalui rekening resmi perusahaan PT
+                  Amirah Indonesia Tour dan diverifikasi oleh tim Finance.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Inquiry Form (Haji Khusus specific) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl p-6 border border-softGold/50 shadow-md sticky top-24">
+            <div class="text-xs font-bold text-emeraldBrand uppercase tracking-wider mb-1">Formulir Konsultasi</div>
+            <h3 class="font-heading font-bold text-xl text-deepEmerald">Konsultasi Haji Khusus</h3>
+            <!-- <p class="text-xs text-charcoal/70 mt-1 mb-4">Data ini masuk ke CRM sebagai lini <strong>Haji
+                Khusus</strong> dengan Lead ID otomatis.</p> -->
+            <form onsubmit="submitHajiForm(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-deepEmerald mb-1">Nama Lengkap *</label>
+                <input required id="haji-name" type="text" placeholder="Contoh: Hendra Wijaya"
+                  class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-deepEmerald mb-1">Nomor WhatsApp *</label>
+                <input required id="haji-wa" type="tel" placeholder="0812xxxxxxxx"
+                  class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Minat Program</label>
+                  <select id="haji-program"
+                    class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                    <option value="Haji Khusus Reguler">Haji Khusus Reguler</option>
+                    <option value="Haji Khusus VIP">Haji Khusus VIP</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Jumlah Jamaah</label>
+                  <input id="haji-pax" type="number" min="1" value="2"
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-deepEmerald mb-1">Perkiraan Rencana Pendaftaran</label>
+                <select id="haji-plan"
+                  class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  <option value="Segera (1–3 bulan)">Segera (1–3 bulan)</option>
+                  <option value="Tahun ini (3–6 bulan)">Tahun ini (3–6 bulan)</option>
+                  <option value="Rencana tahun depan">Rencana tahun depan</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-deepEmerald mb-1">Pertanyaan / Kebutuhan
+                  Konsultasi</label>
+                <textarea id="haji-note" rows="3" placeholder="Tulis pertanyaan mengenai kuota, biaya, atau jadwal..."
+                  class="w-full rounded-xl border border-gray-200 px-3.5 py-2 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-3 rounded-xl text-sm transition">
+                Daftar Konsultasi Haji
+              </button>
+            </form>
+            <div id="haji-confirm"
+              class="hidden mt-4 p-4 rounded-xl bg-lightGreen border border-emeraldBrand/30 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: VISA SERVICES ==================== -->
+    <section id="view-visa" class="view-section">
+      <div class="bg-deepEmerald text-white py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-xs text-softGold font-semibold uppercase tracking-wider mb-1">Lini Bisnis 3</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Visa Services</h1>
+          <p class="text-sm text-white/80 mt-1">Katalog layanan pengurusan visa dengan pemisahan transparan antara biaya
+            jasa dan biaya resmi.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Mandatory Disclaimer -->
+        <div
+          class="mb-8 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
+          <span class="font-bold text-lg leading-none">!</span>
+          <div><strong>Catatan Penting:</strong> Keputusan persetujuan visa sepenuhnya ada pada otoritas penerbit negara
+            tujuan. Biaya, persyaratan dokumen, dan estimasi proses dapat berubah sewaktu-waktu.</div>
+        </div>
+
+        <!-- Alur Pengajuan Visa (ref: pola 4-langkah payungmadinah "Cara daftar") -->
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Proses Layanan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-deepEmerald mt-1 mb-6">Alur Pengajuan Visa</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div
+                class="w-9 h-9 rounded-full bg-lightGreen text-emeraldBrand font-heading font-bold flex items-center justify-center mb-3">
+                1</div>
+              <div class="font-heading font-bold text-sm text-deepEmerald">Konsultasi & Pilih Jenis Visa</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Admin membantu menentukan jenis visa sesuai tujuan perjalanan
+                Anda.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div
+                class="w-9 h-9 rounded-full bg-lightGreen text-emeraldBrand font-heading font-bold flex items-center justify-center mb-3">
+                2</div>
+              <div class="font-heading font-bold text-sm text-deepEmerald">Lengkapi Dokumen</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Kirimkan dokumen sesuai daftar persyaratan pada katalog layanan
+                di bawah.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div
+                class="w-9 h-9 rounded-full bg-lightGreen text-emeraldBrand font-heading font-bold flex items-center justify-center mb-3">
+                3</div>
+              <div class="font-heading font-bold text-sm text-deepEmerald">Proses ke Otoritas Terkait</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Tim Amirah mengajukan berkas ke kedutaan/otoritas penerbit
+                sesuai estimasi waktu proses.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div
+                class="w-9 h-9 rounded-full bg-lightGreen text-emeraldBrand font-heading font-bold flex items-center justify-center mb-3">
+                4</div>
+              <div class="font-heading font-bold text-sm text-deepEmerald">Visa Terbit & Notifikasi</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Anda dihubungi melalui WhatsApp resmi begitu status visa
+                diperbarui.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-4" id="visa-catalog-list">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl p-6 border border-softGold/50 shadow-md sticky top-24">
+              <div class="text-xs font-bold text-emeraldBrand uppercase tracking-wider mb-1">Formulir Pengajuan</div>
+              <h3 class="font-heading font-bold text-xl text-deepEmerald">Pengajuan Layanan Visa</h3>
+              <p class="text-xs text-charcoal/70 mt-1 mb-4">Tercatat ke CRM sebagai lini <strong>Visa</strong>.</p>
+              <form onsubmit="submitVisaForm(event)" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Nama Lengkap *</label>
+                  <input required id="visa-name" type="text" placeholder="Contoh: Nadia Putri"
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Nomor WhatsApp *</label>
+                  <input required id="visa-wa" type="tel" placeholder="0813xxxxxxxx"
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Negara & Jenis Visa</label>
+                  <select id="visa-type"
+                    class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                    <option value="Arab Saudi — Visa Umrah">Arab Saudi — Visa Umrah</option>
+                    <option value="Arab Saudi — Visa Turis (eVisa)">Arab Saudi — Visa Turis (eVisa)</option>
+                    <option value="Arab Saudi — Visa Bisnis">Arab Saudi — Visa Bisnis</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-deepEmerald mb-1">Tanggal Rencana</label>
+                    <input id="visa-date" type="date"
+                      class="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-deepEmerald mb-1">Jumlah Pemohon</label>
+                    <input id="visa-pax" type="number" min="1" value="1"
+                      class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Catatan Kebutuhan</label>
+                  <textarea id="visa-note" rows="2" placeholder="Keterangan tambahan mengenai dokumen/tujuan..."
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none"></textarea>
+                </div>
+                <button type="submit"
+                  class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-3 rounded-xl text-sm transition">
+                  Kirim Pengajuan Visa
+                </button>
+              </form>
+              <div id="visa-confirm"
+                class="hidden mt-4 p-4 rounded-xl bg-lightGreen border border-emeraldBrand/30 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Visa (ref: pola FAQ payungmadinah/jannahfirdaus) -->
+        <div class="mt-10 bg-white rounded-2xl p-6 border border-emeraldBrand/10 max-w-3xl">
+          <h2 class="font-heading font-bold text-lg text-deepEmerald mb-3">Pertanyaan Seputar Layanan Visa</h2>
+          <div class="space-y-2.5 text-sm">
+            <details class="border border-gray-200 rounded-xl p-3.5" open>
+              <summary class="font-semibold text-deepEmerald cursor-pointer">Apakah visa pasti disetujui?</summary>
+              <p class="text-xs text-charcoal/75 mt-2">Tidak. Persetujuan sepenuhnya kewenangan otoritas/kedutaan negara
+                tujuan. Amirah membantu proses pengajuan dan kelengkapan dokumen, bukan menjamin hasil akhir.</p>
+            </details>
+            <details class="border border-gray-200 rounded-xl p-3.5">
+              <summary class="font-semibold text-deepEmerald cursor-pointer">Apakah biaya jasa dikembalikan jika visa
+                ditolak?</summary>
+              <p class="text-xs text-charcoal/75 mt-2">Kebijakan pengembalian biaya jasa mengikuti syarat & ketentuan
+                yang berlaku, mempertimbangkan tahap proses yang sudah berjalan. Rincian dijelaskan admin sebelum
+                pengajuan.</p>
+            </details>
+            <details class="border border-gray-200 rounded-xl p-3.5">
+              <summary class="font-semibold text-deepEmerald cursor-pointer">Berapa lama proses visa diselesaikan?
+              </summary>
+              <p class="text-xs text-charcoal/75 mt-2">Estimasi waktu tertera pada setiap jenis layanan di katalog.
+                Durasi dapat berubah mengikuti kebijakan otoritas penerbit dan kelengkapan dokumen pemohon.</p>
+            </details>
+            <details class="border border-gray-200 rounded-xl p-3.5">
+              <summary class="font-semibold text-deepEmerald cursor-pointer">Ke mana saya membayar biaya jasa & biaya
+                resmi?</summary>
+              <p class="text-xs text-charcoal/75 mt-2">Hanya ke rekening resmi a.n. <strong>PT Amirah Indonesia
+                  Tour</strong>. Tidak ada pembayaran yang sah ke rekening pribadi staf maupun agen.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: KEMITRAAN AGEN ==================== -->
+    <section id="view-agen" class="view-section">
+      <!-- Legalitas Strip (ref: jannahfirdaus.com/halaman/keagenan top bar) -->
+      <div class="bg-charcoal text-white/80 text-[11px] sm:text-xs py-2 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="text-softGold font-semibold">Legalitas Lengkap & Terpercaya</span>
+          <span class="hidden sm:inline">•</span>
+          <span>PPIU: [No. Izin Resmi]</span>
+          <span>•</span>
+          <span>PIHK: [No. Izin Resmi]</span>
+          <span>•</span>
+          <span>Provider Visa & Hotel</span>
+        </div>
+      </div>
+      <div class="bg-deepEmerald geo-pattern text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span
+            class="inline-block bg-softGold/20 border border-softGold/50 text-softGold text-xs font-semibold px-3 py-1 rounded-full mb-3">Kemitraan
+            Strategis & Amanah</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold max-w-2xl">Tumbuh & Berkah Bersama PT Amirah Indonesia Tour
+          </h1>
+          <p class="text-sm sm:text-base text-white/80 mt-2 max-w-2xl">Model kemitraan transparan, langsung ke kantor
+            pusat, dengan dukungan katalog resmi, materi promosi, serta sistem pelacakan prospek yang tercatat rapi.</p>
+          <div class="flex flex-wrap gap-2 mt-5 text-xs">
+            <span class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-full">🤝 Tanpa Biaya Pendaftaran</span>
+            <span class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-full">🛡️ Direct ke Kantor Pusat</span>
+            <span class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-full">📍 Terbuka Seluruh
+              Indonesia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Ringkasan Program Keagenan -->
+        <div class="mb-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Ringkasan Program Keagenan</span>
+          <p class="text-sm text-charcoal/70 mt-1 mb-5 max-w-2xl">Fokus pada edukasi & pendampingan calon jamaah —
+            seluruh legalitas, penagihan, dan handling transaksi dikelola langsung oleh kantor pusat.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+            <div class="text-emeraldBrand font-heading font-extrabold text-lg">Gratis</div>
+            <div class="text-xs font-semibold text-deepEmerald mt-0.5">Tanpa Biaya Pendaftaran</div>
+            <p class="text-xs text-charcoal/70 mt-1">Tidak ada biaya aktivasi untuk menjadi agen Amirah.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+            <div class="text-emeraldBrand font-heading font-extrabold text-lg">Nasional</div>
+            <div class="text-xs font-semibold text-deepEmerald mt-0.5">Non-Eksklusif</div>
+            <p class="text-xs text-charcoal/70 mt-1">Terbuka untuk seluruh wilayah Indonesia.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+            <div class="text-emeraldBrand font-heading font-extrabold text-lg">12 Bulan</div>
+            <div class="text-xs font-semibold text-deepEmerald mt-0.5">Kontrak Dapat Diperpanjang</div>
+            <p class="text-xs text-charcoal/70 mt-1">Masa berlaku jelas dan transparan dalam arsip sistem.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+            <div class="text-emeraldBrand font-heading font-extrabold text-lg">Direct HQ</div>
+            <div class="text-xs font-semibold text-deepEmerald mt-0.5">Tanpa Upline / Downline</div>
+            <p class="text-xs text-charcoal/70 mt-1">Semua agen langsung terhubung dengan kantor pusat.</p>
+          </div>
+        </div>
+
+        <!-- Cara Bergabung — 3 langkah (ref: jannahfirdaus "Syarat Bergabung") -->
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Kualifikasi Kemitraan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-deepEmerald mt-1 mb-6">Cara Bergabung Menjadi Agen Resmi
+          </h2>
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div
+                class="w-9 h-9 rounded-full bg-lightGreen text-emeraldBrand font-heading font-bold flex items-center justify-center mb-3">
+                1</div>
+              <div class="font-heading font-bold text-sm text-deepEmerald">Isi Formulir Pendaftaran</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Lengkapi data diri dan domisili melalui formulir di halaman
+                ini, tanpa biaya aktivasi.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div
+                class="w-9 h-9 rounded-full bg-lightGreen text-emeraldBrand font-heading font-bold flex items-center justify-center mb-3">
+                2</div>
+              <div class="font-heading font-bold text-sm text-deepEmerald">Verifikasi Admin Pusat</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Tim kantor pusat meninjau data dan memahami kesiapan Anda
+                mengedukasi calon jamaah secara amanah.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div
+                class="w-9 h-9 rounded-full bg-lightGreen text-emeraldBrand font-heading font-bold flex items-center justify-center mb-3">
+                3</div>
+              <div class="font-heading font-bold text-sm text-deepEmerald">Aktif dengan Agent ID</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Terima Agent ID permanen, referral link, serta akses katalog
+                dan materi promosi resmi.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Warning Card -->
+        <div class="mb-10 p-5 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-sm flex items-start gap-3">
+          <svg class="w-6 h-6 shrink-0 text-red-600 mt-0.5" fill="none" stroke="currentColor" stroke-width="2"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <strong>Peringatan Keamanan Pembayaran:</strong> Pembayaran jamaah wajib ditransfer ke <strong>rekening
+              resmi PT Amirah Indonesia Tour</strong>. Agen tidak berwenang menetapkan harga sendiri atau menerima
+            pembayaran ke rekening pribadi. Komisi diproses setelah transaksi tervalidasi oleh tim Finance.
+          </div>
+        </div>
+
+        <!-- Benefit Lengkap Agen — 6 kartu (ref: jannahfirdaus "Benefit Lengkap Agen") -->
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Fasilitas & Keuntungan</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-deepEmerald mt-1 mb-6">Benefit Lengkap Agen Amirah</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="font-heading font-bold text-sm text-deepEmerald">Portal Agen Online</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Akses dashboard untuk memantau status prospek, follow-up, dan
+                riwayat transaksi secara real-time.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="font-heading font-bold text-sm text-deepEmerald">Agent ID & Referral Link</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Identitas agen permanen dengan tautan unik untuk melacak
+                atribusi calon jamaah secara otomatis.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="font-heading font-bold text-sm text-deepEmerald">Katalog & Materi Promosi</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Brosur digital, flyer, dan konten media sosial resmi yang
+                diperbarui mengikuti jadwal keberangkatan.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="font-heading font-bold text-sm text-deepEmerald">Pelacakan Status Prospek</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Pantau tahap Baru → Follow-up → Booking langsung dari Portal
+                Agen, tanpa menebak-nebak.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="font-heading font-bold text-sm text-deepEmerald">Dukungan Kantor Pusat</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Jalur komunikasi langsung dengan tim HQ untuk pertanyaan
+                produk, harga, dan jadwal.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="font-heading font-bold text-sm text-deepEmerald">Kontrak Resmi & Transparan</div>
+              <p class="text-xs text-charcoal/70 mt-1.5">Masa kerja sama 12 bulan, dapat diperpanjang, dengan ketentuan
+                tertulis dan jelas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rekening Resmi Perusahaan (ref: jannahfirdaus "Informasi Rekening Resmi Perusahaan") -->
+        <div class="mb-10 bg-white rounded-2xl p-6 border border-softGold/40 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Keamanan Finansial</span>
+          <h2 class="font-heading font-bold text-lg text-deepEmerald mt-1 mb-1">Informasi Rekening Resmi Perusahaan</h2>
+          <p class="text-xs text-charcoal/70 mb-4 max-w-2xl">Seluruh pembayaran jamaah maupun pencairan komisi agen
+            hanya melalui rekening berikut, atas nama PT Amirah Indonesia Tour.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-lightGreen/60 border border-emeraldBrand/10">
+              <div class="text-[11px] uppercase tracking-wider text-charcoal/60 font-semibold">Bank Syariah Indonesia
+                (BSI)</div>
+              <div class="font-heading font-bold text-deepEmerald text-sm mt-1">[Nomor Rekening] — a.n. PT Amirah
+                Indonesia Tour</div>
+            </div>
+            <div class="p-4 rounded-xl bg-lightGreen/60 border border-emeraldBrand/10">
+              <div class="text-[11px] uppercase tracking-wider text-charcoal/60 font-semibold">Bank Mandiri</div>
+              <div class="font-heading font-bold text-deepEmerald text-sm mt-1">[Nomor Rekening] — a.n. PT Amirah
+                Indonesia Tour</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-red-700 mt-3">⚠️ Amirah tidak pernah menerima pembayaran ke rekening atas nama
+            pribadi perorangan/karyawan.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Info & FAQ -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10">
+              <h2 class="font-heading font-bold text-lg text-deepEmerald mb-3">FAQ Kemitraan Agen</h2>
+              <div class="space-y-2.5 text-sm">
+                <details class="border border-gray-200 rounded-xl p-3.5" open>
+                  <summary class="font-semibold text-deepEmerald cursor-pointer">Apakah ada biaya pendaftaran agen?
+                  </summary>
+                  <p class="text-xs text-charcoal/75 mt-2">Tidak ada. Pendaftaran agen Amirah gratis tanpa biaya
+                    aktivasi maupun iuran bulanan/tahunan tersembunyi.</p>
+                </details>
+                <details class="border border-gray-200 rounded-xl p-3.5">
+                  <summary class="font-semibold text-deepEmerald cursor-pointer">Bagaimana sistem atribusi calon jamaah
+                    dari agen?</summary>
+                  <p class="text-xs text-charcoal/75 mt-2">Sistem menggunakan <em>lead valid pertama</em> berdasarkan
+                    waktu server. Jika ada konflik atau duplikasi data, admin akan meninjau secara transparan dengan
+                    jejak audit.</p>
+                </details>
+                <details class="border border-gray-200 rounded-xl p-3.5">
+                  <summary class="font-semibold text-deepEmerald cursor-pointer">Kapan komisi agen dicairkan?</summary>
+                  <p class="text-xs text-charcoal/75 mt-2">Nominal, syarat kelayakan, dan jadwal pencairan komisi
+                    ditetapkan manajemen. Komisi hanya diproses dari transaksi tervalidasi Finance dan persetujuan
+                    pejabat berwenang.</p>
+                </details>
+                <details class="border border-gray-200 rounded-xl p-3.5">
+                  <summary class="font-semibold text-deepEmerald cursor-pointer">Apakah agen bisa merekrut sub-agen?
+                  </summary>
+                  <p class="text-xs text-charcoal/75 mt-2">Amirah menerapkan model direct HQ tanpa upline/downline,
+                    sehingga seluruh agen terhubung langsung dengan kantor pusat.</p>
+                </details>
+              </div>
+            </div>
+
+            <!-- CS Khusus Keagenan -->
+            <div class="bg-deepEmerald rounded-2xl p-6 text-white">
+              <h2 class="font-heading font-bold text-lg">Hubungi CS Khusus Keagenan</h2>
+              <p class="text-xs text-white/75 mt-1 mb-4">Tim support keagenan siap membantu proses verifikasi data dan
+                aktivasi Agent ID Anda.</p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="trackWhatsAppClick('CS Keagenan', 'Kemitraan Agen')"
+                  class="bg-emeraldBrand hover:bg-white hover:text-deepEmerald text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition">Chat
+                  CS Keagenan (WhatsApp)</button>
+                <span class="text-xs text-white/70 self-center">Call Center: [Nomor Resmi]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl p-6 border border-softGold/50 shadow-md">
+              <h3 class="font-heading font-bold text-xl text-deepEmerald">Daftar sebagai Agen Amirah</h3>
+              <p class="text-xs text-charcoal/70 mt-1 mb-4">Pendaftaran akan masuk ke daftar <strong>Pending
+                  Verifikasi</strong> pada tab Portal Agen di menu Demo Sistem/CRM.</p>
+              <form onsubmit="submitAgentForm(event)" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Nama Lengkap *</label>
+                  <input required id="ag-name" type="text" placeholder="Contoh: Rina Sari"
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Nomor WhatsApp *</label>
+                  <input required id="ag-wa" type="tel" placeholder="0812xxxxxxxx"
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Email *</label>
+                  <input required id="ag-email" type="email" placeholder="nama@email.com"
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Domisili / Kota *</label>
+                  <input required id="ag-city" type="text" placeholder="Contoh: Bandung"
+                    class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <label class="flex items-start gap-2 text-xs text-charcoal/80 cursor-pointer pt-1">
+                  <input required type="checkbox"
+                    class="mt-0.5 rounded border-gray-300 text-emeraldBrand focus:ring-emeraldBrand">
+                  <span>Saya menyetujui kebijakan privasi dan aturan resmi keagenan PT Amirah Indonesia Tour (termasuk
+                    larangan menerima pembayaran ke rekening pribadi).</span>
+                </label>
+                <button type="submit"
+                  class="w-full bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-3 rounded-xl text-sm transition">
+                  Ajukan Pendaftaran Agen
+                </button>
+              </form>
+              <div id="ag-confirm"
+                class="hidden mt-4 p-4 rounded-xl bg-lightGreen border border-emeraldBrand/30 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-tentang" class="view-section">
+      <div class="bg-deepEmerald geo-pattern text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-xs text-softGold font-semibold uppercase tracking-wider mb-1">Profil Perusahaan</div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold">Tentang PT Amirah Indonesia Tour</h1>
+          <p class="text-sm text-white/80 mt-2 max-w-2xl">Mengenal komitmen layanan, legalitas resmi, tim pembimbing,
+            serta kantor pelayanan kami.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div class="grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm space-y-3">
+            <h2 class="font-heading font-bold text-xl text-deepEmerald">Visi & Komitmen Layanan</h2>
+            <p class="text-sm text-charcoal/80 leading-relaxed">
+              PT Amirah Indonesia Tour berkomitmen menghadirkan layanan perjalanan ibadah Umrah, Haji Khusus, dan
+              pengurusan Visa yang mengutamakan <strong>transparansi harga, kepastian fasilitas, dan keamanan
+                transaksi</strong>.
+            </p>
+            <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl">
+              <strong>Catatan Konten:</strong> Sesuai brief, bagian profil, sejarah, dan dokumentasi di bawah ini
+              menggunakan placeholder agar diisi dengan data & foto asli perusahaan yang berizin.
+            </p>
+          </div>
+          <div class="md:col-span-5 bg-white rounded-2xl p-6 border border-softGold/40 shadow-sm space-y-3">
+            <h2 class="font-heading font-bold text-lg text-deepEmerald">Legalitas & Rekening Resmi</h2>
+            <div class="text-xs space-y-2">
+              <div class="flex justify-between p-2.5 rounded-lg bg-lightGreen"><span class="text-charcoal/70">Izin
+                  PPIU</span><strong class="text-deepEmerald">[Isi No. Izin Resmi]</strong></div>
+              <div class="flex justify-between p-2.5 rounded-lg bg-lightGreen"><span class="text-charcoal/70">Izin
+                  PIHK</span><strong class="text-deepEmerald">[Isi No. Izin Resmi]</strong></div>
+              <div class="flex justify-between p-2.5 rounded-lg bg-warmWhite border border-gray-200"><span
+                  class="text-charcoal/70">Bank Resmi</span><strong class="text-deepEmerald">BSI a.n. PT Amirah
+                  Indonesia Tour</strong></div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
+            <div
+              class="w-12 h-12 rounded-2xl bg-lightGreen text-emeraldBrand flex items-center justify-center font-heading font-bold text-lg mb-3">
+              A</div>
+            <h3 class="font-heading font-bold text-deepEmerald">Kantor Pusat</h3>
+            <p class="text-xs text-charcoal/75 mt-1">[Alamat Lengkap Kantor Resmi PT Amirah Indonesia Tour]</p>
+            <p class="text-xs text-emeraldBrand font-semibold mt-2">Senin–Sabtu, 09.00–17.00 WIB</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
+            <div
+              class="w-12 h-12 rounded-2xl bg-lightGreen text-emeraldBrand flex items-center justify-center font-heading font-bold text-lg mb-3">
+              T</div>
+            <h3 class="font-heading font-bold text-deepEmerald">Tim & Pembimbing</h3>
+            <p class="text-xs text-charcoal/75 mt-1">Didukung tim konsultan layanan dan pembimbing manasik berpengalaman
+              (data foto & profil asli dikelola admin).</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
+            <div
+              class="w-12 h-12 rounded-2xl bg-lightGreen text-emeraldBrand flex items-center justify-center font-heading font-bold text-lg mb-3">
+              G</div>
+            <h3 class="font-heading font-bold text-deepEmerald">Galeri & Dokumentasi</h3>
+            <p class="text-xs text-charcoal/75 mt-1">Tempat menampilkan dokumentasi keberangkatan dan testimoni berizin
+              yang telah diverifikasi perusahaan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: DEMO SISTEM / CRM & PORTAL AGEN ==================== -->
+    <section id="view-crm" class="view-section">
+      <div class="bg-deepEmerald text-white py-7 sm:py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span
+              class="inline-block bg-softGold/20 text-softGold text-xs font-semibold px-3 py-0.5 rounded-full mb-1">Pratinjau
+              Backend &amp; Operasional</span>
+            <h1 class="text-xl sm:text-3xl font-extrabold">Demo Sistem: KPI, CRM, Portal Agen, CMS &amp; Audit Log</h1>
+            <p class="text-xs sm:text-sm text-white/75 mt-1">Uji skenario lengkap UAT dari Brief v2.5 (Umrah, Haji
+              Khusus, Visa, Agen, Verifikasi Finance &amp; CMS).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchView('umrah')"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20">+
+              Uji Umrah</button>
+            <button onclick="switchView('visa')"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20">+
+              Uji Visa</button>
+            <button onclick="switchView('agen')"
+              class="px-3.5 py-2 rounded-xl bg-softGold text-deepEmerald text-xs font-bold">+ Uji Daftar Agen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Internal Sub-tabs -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 border-b border-gray-200">
+          <button onclick="switchCrmTab('kpi')" data-crm-tab="kpi"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-deepEmerald text-white whitespace-nowrap">Dashboard
+            KPI</button>
+          <button onclick="switchCrmTab('leads')" data-crm-tab="leads"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">Pipeline
+            Prospek / CRM</button>
+          <button onclick="switchCrmTab('portal')" data-crm-tab="portal"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">Portal
+            Agen &amp; Verifikasi</button>
+          <button onclick="switchCrmTab('cms')" data-crm-tab="cms"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">CMS
+            Admin (Paket, Harga, Visa &amp; Medsos)</button>
+          <button onclick="switchCrmTab('audit')" data-crm-tab="audit"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">Audit
+            Log</button>
+        </div>
+
+        <!-- TAB 1: KPI DASHBOARD -->
+        <div id="crm-panel-kpi" class="crm-panel space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Visitor</div>
+              <div class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">1.240</div>
+              <div class="text-[10px] text-emeraldBrand mt-1">Bulan berjalan (contoh)</div>
+            </div>
+            <div class="bg-amber-50/50 rounded-2xl p-4 border border-amber-200 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-amber-800 uppercase">Klik WA (Minat)</div>
+              <div id="kpi-wa-clicks" class="font-heading font-extrabold text-2xl text-amber-700 mt-1">0</div>
+              <div class="text-[10px] text-amber-700/80 mt-1">Bukan bukti pesan terkirim</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Inquiry Masuk</div>
+              <div id="kpi-inquiries" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] text-emeraldBrand mt-1">Total Lead ID tercatat</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Contact Rate</div>
+              <div id="kpi-contact-rate" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0%</div>
+              <div class="text-[10px] text-charcoal/60 mt-1">Sudah dihubungi sales</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Qualified</div>
+              <div id="kpi-qualified" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] text-charcoal/60 mt-1">Potensial / Follow-up+</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Booking</div>
+              <div id="kpi-booking" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] text-charcoal/60 mt-1">Status Booking / Menang</div>
+            </div>
+            <div
+              class="bg-deepEmerald text-white rounded-2xl p-4 shadow-sm col-span-2 sm:col-span-1 lg:col-span-2 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-softGold uppercase">Paid Pax (Jamaah
+                  Terverifikasi)</span>
+                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/80">Finance Verified</span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="kpi-paid-pax" class="font-heading font-extrabold text-3xl text-white">0</span>
+                <span class="text-xs text-white/75">pax (<span id="kpi-paid-leads">0</span> transaksi)</span>
+              </div>
+              <div class="text-[10px] text-white/70 mt-1">Dihitung dari <strong>jumlah pax</strong> yang sudah klik
+                <em>Verifikasi Finance</em> (bukan sekadar status Menang).
+              </div>
+            </div>
+          </div>
+
+          <!-- Source & Lini Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Asal Prospek (Source Attribution)</h3>
+              <div id="kpi-source-breakdown" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Distribusi per Lini Bisnis</h3>
+              <div id="kpi-line-breakdown" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10">
+            <h3 class="font-heading font-bold text-deepEmerald text-sm mb-1.5">Definisi Data &amp; Metrik (Sesuai Brief
+              v2.5)</h3>
+            <p class="text-xs text-charcoal/75 leading-relaxed">
+              Jangan menyamakan <strong>Visitor</strong>, <strong>Klik WhatsApp (event minat)</strong>,
+              <strong>Inquiry</strong>, <strong>Booking</strong>, dan <strong>Paid Pax</strong>. Perubahan status
+              menjadi <em>Menang</em> tidak otomatis menaikkan angka <em>Paid Pax</em> — pembayaran wajib diverifikasi
+              terlebih dahulu oleh tim Finance.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 2: PIPELINE CRM -->
+        <div id="crm-panel-leads" class="crm-panel hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden">
+            <div
+              class="p-4 sm:p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Daftar Prospek / Leads (Live State)</h3>
+                <p class="text-xs text-charcoal/60 mt-0.5">Assign Sales PIC, ubah status, isi catatan, atur tanggal
+                  follow-up, dan verifikasi Finance secara terpisah.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="crm-filter-line" onchange="renderLeadsTable()" aria-label="Filter lini bisnis"
+                  class="rounded-xl border border-gray-200 bg-lightGreen/50 px-3 py-2 text-xs font-semibold text-deepEmerald">
+                  <option value="all">Semua Lini</option>
+                  <option value="Umrah">Umrah</option>
+                  <option value="Haji Khusus">Haji Khusus</option>
+                  <option value="Visa">Visa</option>
+                </select>
+                <select id="crm-filter-status" onchange="renderLeadsTable()" aria-label="Filter status pipeline"
+                  class="rounded-xl border border-gray-200 bg-lightGreen/50 px-3 py-2 text-xs font-semibold text-deepEmerald">
+                  <option value="all">Semua Status</option>
+                  <option value="Baru">Baru</option>
+                  <option value="Dihubungi">Dihubungi</option>
+                  <option value="Potensial">Potensial</option>
+                  <option value="Follow-up">Follow-up</option>
+                  <option value="Booking">Booking</option>
+                  <option value="Menang">Menang</option>
+                  <option value="Tidak Lanjut">Tidak Lanjut</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Mobile Card View (<= 768px) -->
+            <div id="crm-leads-cards" class="md:hidden p-3 space-y-3 bg-warmWhite/60"></div>
+
+            <!-- Desktop Table View (> 768px) -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[1080px]">
+                <thead class="bg-lightGreen text-deepEmerald text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3 font-bold">Lead ID &amp; Waktu</th>
+                    <th class="px-4 py-3 font-bold">Nama, Kontak &amp; Detail</th>
+                    <th class="px-4 py-3 font-bold">Lini, Produk &amp; Sumber</th>
+                    <th class="px-4 py-3 font-bold">Sales PIC</th>
+                    <th class="px-4 py-3 font-bold">Status Pipeline</th>
+                    <th class="px-4 py-3 font-bold">Catatan &amp; Next Follow-Up</th>
+                    <th class="px-4 py-3 font-bold">Verifikasi Finance</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-leads-tbody" class="divide-y divide-gray-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PORTAL AGEN & VERIFIKASI -->
+        <div id="crm-panel-portal" class="crm-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Portal Agen Preview (Dynamic) -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-softGold/40 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase text-emeraldBrand">Simulasi Portal Agen</span>
+                  <select id="portal-agent-select" onchange="renderPortalPreview()" aria-label="Pilih akun agen aktif"
+                    class="rounded-xl border border-emeraldBrand/25 bg-lightGreen px-3 py-1.5 text-xs font-semibold text-deepEmerald"></select>
+                </div>
+                <div id="portal-agent-card"></div>
+              </div>
+
+              <!-- Quick Agent Lead Submission -->
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h4 class="font-heading font-bold text-deepEmerald text-sm mb-1">Input Prospek via Portal Agen</h4>
+                <p class="text-[11px] text-charcoal/65 mb-3">Uji skenario agen mendaftarkan calon jamaah — atribusi
+                  otomatis tercatat menggunakan Agent ID aktif.</p>
+                <form onsubmit="submitAgentPortalLead(event)" class="space-y-2.5 text-xs">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input required id="ap-name" type="text" placeholder="Nama calon jamaah *"
+                      class="w-full rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                    <input required id="ap-wa" type="tel" placeholder="No. WhatsApp *"
+                      class="w-full rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <select id="ap-line" aria-label="Pilih produk prospek agen"
+                      class="rounded-xl border border-gray-200 px-3 py-2.5 bg-white focus:ring-2 focus:ring-emeraldBrand focus:outline-none sm:col-span-2"></select>
+                    <input id="ap-pax" type="number" min="1" value="1" placeholder="Pax"
+                      class="rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                  <button type="submit"
+                    class="w-full bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-2.5 rounded-xl transition">Kirim
+                    Lead Atas Nama Agen Ini</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right: Daftar Agen & Verifikasi Admin -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h3 class="font-heading font-bold text-deepEmerald mb-1">Daftar Agen &amp; Verifikasi Admin</h3>
+                <p class="text-xs text-charcoal/60 mb-4">Klik <strong>Setujui &amp; Terbitkan ID</strong> pada agen
+                  Pending untuk menguji verifikasi (menerbitkan Agent ID permanen &amp; kontrak 12 bulan).</p>
+                <div id="agents-list" class="space-y-3 text-xs"></div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Prospek &amp; Penjualan Tercatat untuk
+                  Agen Terpilih</h3>
+                <div id="portal-agent-leads" class="space-y-2.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CMS ADMIN (Simulasi) -->
+        <div id="crm-panel-cms" class="crm-panel hidden space-y-6">
+          <div class="p-4 rounded-2xl bg-lightGreen border border-emeraldBrand/15 text-xs text-charcoal/80">
+            <strong class="text-deepEmerald">Hak Akses Minimum (Brief v2.5):</strong> Di sistem produksi, modul ini
+            dipisah per akun pribadi (<em>Admin Website</em>, <em>Sales</em>, <em>Finance</em>, <em>Owner /
+              Direksi</em>) dengan autentikasi &amp; MFA. Perubahan di simulasi ini langsung memperbarui Beranda,
+            Katalog Umrah, Detail Paket, Dropdown Portal Agen, dan Layanan Visa.
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+                <div>
+                  <h3 class="font-heading font-bold text-deepEmerald">Ubah Paket, Harga &amp; Status Umrah (Tanpa Kode)
+                  </h3>
+                  <p class="text-[11px] text-charcoal/60 mt-0.5">Ubah nama paket, tanggal keberangkatan, harga kamar
+                    (Quad/Triple/Double), atau status lalu klik <strong>Simpan Paket</strong>.</p>
+                </div>
+                <div id="cms-packages-editor" class="space-y-3.5 text-xs"></div>
+              </div>
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+                <h3 class="font-heading font-bold text-deepEmerald">Kelola Layanan Visa (Biaya &amp; Status Aktif)</h3>
+                <div id="cms-visa-editor" class="space-y-3 text-xs"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-3">
+                <h3 class="font-heading font-bold text-deepEmerald">Tautan Media Sosial Resmi</h3>
+                <p class="text-xs text-charcoal/60">Admin dapat memperbarui URL 5 akun resmi Amirah langsung dari panel
+                  ini tanpa mengubah kode website.</p>
+                <div id="cms-social-editor" class="space-y-2.5 text-xs"></div>
+                <button onclick="saveCmsSocials()"
+                  class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-2.5 rounded-xl text-xs transition mt-2 min-h-[42px]">Simpan
+                  Perubahan URL Medsos</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: AUDIT LOG -->
+        <div id="crm-panel-audit" class="crm-panel hidden">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Audit Trail Aktivitas Sistem (Real-Time)</h3>
+                <p class="text-xs text-charcoal/60 mt-0.5">Mencatat submit form, perubahan CRM, verifikasi Finance &amp;
+                  Agen, perubahan CMS, klik WA, UTM &amp; media sosial.</p>
+              </div>
+            </div>
+            <div id="audit-filter-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <button onclick="setAuditFilter('all')" data-aud="all"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-deepEmerald text-white whitespace-nowrap">Semua</button>
+              <button onclick="setAuditFilter('LEAD')" data-aud="LEAD"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">LEAD</button>
+              <button onclick="setAuditFilter('CRM')" data-aud="CRM"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">CRM</button>
+              <button onclick="setAuditFilter('FINANCE')" data-aud="FINANCE"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">FINANCE</button>
+              <button onclick="setAuditFilter('AGENT')" data-aud="AGENT"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">AGENT</button>
+              <button onclick="setAuditFilter('CMS')" data-aud="CMS"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">CMS</button>
+              <button onclick="setAuditFilter('WA_CLICK')" data-aud="WA_CLICK"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">WA_CLICK</button>
+              <button onclick="setAuditFilter('SOCIAL')" data-aud="SOCIAL"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">SOCIAL</button>
+              <button onclick="setAuditFilter('UTM')" data-aud="UTM"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">UTM</button>
+            </div>
+            <div id="audit-log-list" class="space-y-2 text-xs max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-deepEmerald text-white border-t border-softGold/25 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="font-heading font-extrabold text-xl tracking-tight">AMIRAH</div>
+          <div class="text-xs text-softGold font-semibold mt-0.5">PT Amirah Indonesia Tour</div>
+          <p class="text-xs text-white/70 mt-3 leading-relaxed">Umrah • Haji Khusus • Visa Services. Layanan perjalanan
+            ibadah yang transparan, amanah, dan terukur.</p>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-sm text-softGold mb-3">Navigasi</h4>
+          <ul class="space-y-2 text-xs text-white/80">
+            <li><button onclick="switchView('home')" class="hover:text-softGold">Beranda</button></li>
+            <li><button onclick="switchView('umrah')" class="hover:text-softGold">Paket Umrah</button></li>
+            <li><button onclick="switchView('haji')" class="hover:text-softGold">Haji Khusus</button></li>
+            <li><button onclick="switchView('visa')" class="hover:text-softGold">Visa Services</button></li>
+            <li><button onclick="switchView('tentang')" class="hover:text-softGold">Tentang</button></li>
+            <li><button onclick="switchView('agen')" class="hover:text-softGold">Kemitraan Agen</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-sm text-softGold mb-3">Kontak Resmi</h4>
+          <ul class="space-y-2 text-xs text-white/80">
+            <li>WhatsApp CS: +62 812-0000-0000 (Contoh)</li>
+            <li>Email: info@amirahtour.id (Contoh)</li>
+            <li>Jam Layanan: Senin–Sabtu, 09.00–17.00 WIB</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-sm text-softGold mb-3">Media Sosial Resmi</h4>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="trackSocialClick('Instagram')"
+              class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs transition">IG</button>
+            <button onclick="trackSocialClick('Threads')"
+              class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs transition">Threads</button>
+            <button onclick="trackSocialClick('TikTok')"
+              class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs transition">TikTok</button>
+            <button onclick="trackSocialClick('Facebook')"
+              class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs transition">FB</button>
+            <button onclick="trackSocialClick('YouTube Official')"
+              class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs transition">YT</button>
+          </div>
+        </div>
+      </div>
+      <div
+        class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/60">
+        <span>© 2026 PT Amirah Indonesia Tour. Hak Cipta Dilindungi.</span>
+        <span>Prototipe UI/UX — Desain Premium Emerald</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION STATE & LOGIC -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. MOCK DATA (PACKAGES, VISA, SOCIAL, LEADS, AGENTS, AUDIT LOGS)
+    // ---------------------------------------------------------
+    const umrahPackages = [
+      {
+        id: 'umrah-syawal',
+        name: 'Umrah Reguler Syawal 9 Hari',
+        month: '2027-04',
+        dateText: '12 April 2027',
+        duration: 9,
+        airline: 'Saudia Airlines (Direct)',
+        route: 'CGK → JED / MED → CGK',
+        hotelMakkah: 'Hotel Bintang 4 (Dekat Masjidil Haram)',
+        hotelMadinah: 'Hotel Bintang 4 (Area Markaziyah)',
+        priceQuad: 'Rp 28.500.000',
+        priceTriple: 'Rp 30.200.000',
+        priceDouble: 'Rp 32.800.000',
+        badge: 'Tersedia',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        updatedAt: '20 Des 2026, 14:30 WIB',
+        itinerary: [
+          'Hari 1: Keberangkatan Jakarta (CGK) menuju Madinah.',
+          'Hari 2–4: Ibadah di Masjid Nabawi & ziarah kota Madinah.',
+          'Hari 5: Perjalanan menuju Makkah & pelaksanaan Umrah.',
+          'Hari 6–8: Ibadah di Masjidil Haram & city tour Makkah.',
+          'Hari 9: Kepulangan menuju Jakarta.'
+        ],
+        included: ['Tiket pesawat PP', 'Visa Umrah', 'Hotel & makan 3x sehari', 'Transportasi bus AC & Muthawwif'],
+        excluded: ['Pembuatan paspor', 'Vaksinasi', 'Pengeluaran pribadi']
+      },
+      {
+        id: 'umrah-turki',
+        name: 'Umrah Plus Turki 12 Hari',
+        month: '2027-05',
+        dateText: '20 Mei 2027',
+        duration: 12,
+        airline: 'Turkish Airlines',
+        route: 'CGK → IST → MED / JED → CGK',
+        hotelMakkah: 'Hotel Bintang 5 (Ring 1)',
+        hotelMadinah: 'Hotel Bintang 5 (Markaziyah)',
+        priceQuad: 'Rp 39.900.000',
+        priceTriple: 'Rp 42.500.000',
+        priceDouble: 'Rp 46.000.000',
+        badge: 'Terbatas',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        updatedAt: '20 Des 2026, 15:10 WIB',
+        itinerary: [
+          'Hari 1–3: Penerbangan & wisata sejarah Islam di Istanbul.',
+          'Hari 4–6: Ibadah & ziarah di Madinah.',
+          'Hari 7–11: Pelaksanaan Umrah & ibadah di Makkah.',
+          'Hari 12: Kembali ke Jakarta.'
+        ],
+        included: ['Tiket pesawat PP', 'Visa Umrah & e-Visa Turki', 'Hotel Bintang 5 & konsumsi', 'City tour Istanbul'],
+        excluded: ['Paspor', 'Tips guide lokal', 'Pengeluaran pribadi']
+      },
+      {
+        id: 'umrah-februari',
+        name: 'Umrah Awal Tahun 9 Hari',
+        month: '2027-02',
+        dateText: '14 Februari 2027',
+        duration: 9,
+        airline: 'Garuda Indonesia (Direct)',
+        route: 'CGK → JED / MED → CGK',
+        hotelMakkah: 'Hotel Bintang 4 (Shuttle/Jalan Kaki)',
+        hotelMadinah: 'Hotel Bintang 4 (Area Markaziyah)',
+        priceQuad: 'Rp 29.800.000',
+        priceTriple: 'Rp 31.400.000',
+        priceDouble: 'Rp 34.000.000',
+        badge: 'Tersedia',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        updatedAt: '19 Des 2026, 11:00 WIB',
+        itinerary: [
+          'Hari 1: CGK menuju Jeddah, lanjut ke Makkah.',
+          'Hari 2–4: Ibadah di Makkah & ziarah.',
+          'Hari 5–8: Menuju Madinah, ibadah & Raudhah.',
+          'Hari 9: Kembali ke Tanah Air.'
+        ],
+        included: ['Tiket pesawat PP', 'Visa Umrah', 'Hotel & makan 3x', 'Perlengkapan ibadah'],
+        excluded: ['Paspor', 'Vaksinasi', 'Biaya pribadi']
+      }
+    ];
+
+    const visaServices = [
+      {
+        id: 'visa-umrah',
+        country: 'Arab Saudi',
+        type: 'Visa Umrah',
+        serviceFee: 'Rp 450.000',
+        officialFee: 'Rp 2.150.000',
+        estTime: '3–5 Hari Kerja (estimasi)',
+        active: true,
+        docs: ['Paspor aktif min. 7 bulan', 'Pasfoto latar putih', 'KTP & KK', 'Bukti vaksinasi']
+      },
+      {
+        id: 'visa-turis',
+        country: 'Arab Saudi',
+        type: 'Visa Turis (eVisa)',
+        serviceFee: 'Rp 350.000',
+        officialFee: 'Rp 1.950.000',
+        estTime: '1–3 Hari Kerja (estimasi)',
+        active: true,
+        docs: ['Scan paspor berwarna', 'Pasfoto digital', 'Email & nomor aktif']
+      },
+      {
+        id: 'visa-bisnis',
+        country: 'Arab Saudi',
+        type: 'Visa Bisnis',
+        serviceFee: 'Rp 650.000',
+        officialFee: 'Sesuai regulasi kedutaan',
+        estTime: '5–10 Hari Kerja (estimasi)',
+        active: true,
+        docs: ['Paspor asli', 'Surat undangan resmi', 'Surat sponsor perusahaan']
+      }
+    ];
+
+    const socialLinks = [
+      { platform: 'Instagram', url: 'https://instagram.com/amirahtour.official' },
+      { platform: 'Threads', url: 'https://threads.net/@amirahtour.official' },
+      { platform: 'TikTok', url: 'https://tiktok.com/@amirahtour.official' },
+      { platform: 'Facebook', url: 'https://facebook.com/amirahtour.official' },
+      { platform: 'YouTube Official', url: 'https://youtube.com/@amirahtour.official' }
+    ];
+
+    const state = {
+      activeView: 'home',
+      activePkgId: 'umrah-syawal',
+      waClicks: 14,
+      utmSource: 'direct / organic',
+      activeRefAgentId: null,
+      leadCounter: 4,
+      agentCounter: 15,
+      umrahFilterDuration: 'all',
+      umrahFilterMonth: 'all',
+      auditFilter: 'all',
+      leads: [
+        {
+          leadId: 'LD-2026-001',
+          time: '20 Des 2026 09:15',
+          name: 'Budi Santoso',
+          wa: '0812-3456-7890',
+          line: 'Umrah',
+          product: 'Umrah Reguler Syawal 9 Hari',
+          pax: 2,
+          city: 'Jakarta',
+          plan: '12 April 2027',
+          source: 'tiktok / promo',
+          agentId: null,
+          sales: 'Sales A',
+          status: 'Booking',
+          note: 'Sudah pilih kamar Quad untuk 2 orang',
+          nextFollowup: '2026-12-23',
+          paid: true,
+          paidVerifiedAt: '20 Des 2026 14:10'
+        },
+        {
+          leadId: 'LD-2026-002',
+          time: '20 Des 2026 11:40',
+          name: 'Siti Rahma',
+          wa: '0813-9876-5432',
+          line: 'Haji Khusus',
+          product: 'Haji Khusus Reguler',
+          pax: 2,
+          city: 'Bandung',
+          plan: 'Tahun ini (3–6 bulan)',
+          source: 'Agen: AG-014',
+          agentId: 'AG-014',
+          sales: 'Sales B',
+          status: 'Potensial',
+          note: 'Menunggu diskusi keluarga terkait setoran awal',
+          nextFollowup: '2026-12-24',
+          paid: false,
+          paidVerifiedAt: null
+        },
+        {
+          leadId: 'LD-2026-003',
+          time: '20 Des 2026 16:05',
+          name: 'Ahmad Fauzi',
+          wa: '0815-2233-4455',
+          line: 'Visa',
+          product: 'Arab Saudi — Visa Umrah',
+          pax: 1,
+          city: '-',
+          plan: '2027-01-20',
+          source: 'google / seo',
+          agentId: null,
+          sales: 'Admin Visa',
+          status: 'Dihubungi',
+          note: 'Diminta kirim scan paspor',
+          nextFollowup: '2026-12-22',
+          paid: false,
+          paidVerifiedAt: null
+        }
+      ],
+      agents: [
+        {
+          id: 'AG-014',
+          name: 'Rina Sari',
+          city: 'Bandung',
+          wa: '0812-7788-9900',
+          email: 'rina.sari@contoh.id',
+          verified: true,
+          contractUntil: '20 Desember 2027',
+          status: 'Aktif (Kontrak 12 Bln)'
+        }
+      ],
+      auditLogs: [
+        { time: '20 Des 2026 16:05', type: 'LEAD', text: 'Lead ID LD-2026-003 dibuat (Lini: Visa — google / seo, 1 pax).' },
+        { time: '20 Des 2026 11:40', type: 'AGENT', text: 'Lead ID LD-2026-002 terhubung dengan Agen AG-014 (2 pax).' },
+        { time: '20 Des 2026 14:10', type: 'FINANCE', text: 'Pembayaran LD-2026-001 (Budi Santoso, 2 pax) terverifikasi Finance → Paid Pax.' }
+      ]
+    };
+
+    // ---------------------------------------------------------
+    // 2. HELPERS: ESCAPE, TOAST, TIME, ID, CLIPBOARD, ATTRIBUTION, AUDIT LOG
+    // ---------------------------------------------------------
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsAttr(str) {
+      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function nowString() {
+      const d = new Date();
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
+        d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function oneYearLaterString() {
+      const d = new Date();
+      d.setFullYear(d.getFullYear() + 1);
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+    }
+
+    function defaultFollowupDate(daysAhead = 2) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-deepEmerald border-softGold/60 text-white' :
+        type === 'warn' ? 'bg-amber-700 border-amber-300 text-white' :
+          'bg-charcoal border-white/20 text-white';
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs shadow-xl flex items-start gap-2 ${bg}`;
+      const dot = document.createElement('span');
+      dot.className = 'w-2 h-2 rounded-full bg-softGold shrink-0 mt-1';
+      const text = document.createElement('span');
+      text.className = 'leading-snug';
+      text.textContent = message;
+      el.appendChild(dot);
+      el.appendChild(text);
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast(successMsg, 'success');
+        } else {
+          showToast('Tidak dapat menyalin otomatis. Silakan salin manual.', 'warn');
+        }
+      } catch (err) {
+        showToast('Tidak dapat menyalin otomatis. Silakan salin manual.', 'warn');
+      }
+      ta.remove();
+    }
+
+    function copyText(text, successMsg = 'Tautan disalin ke clipboard!') {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg, 'success'))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function addAudit(type, text) {
+      state.auditLogs.unshift({ time: nowString(), type, text });
+      renderAuditLogs();
+    }
+
+    function generateLeadId() {
+      const num = String(state.leadCounter++).padStart(3, '0');
+      return `LD-2026-${num}`;
+    }
+
+    function generateAgentId() {
+      const num = String(state.agentCounter++).padStart(3, '0');
+      return `AG-${num}`;
+    }
+
+    function initAttributionFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const ref = (params.get('ref') || '').trim();
+      const utmSource = (params.get('utm_source') || '').trim();
+      const utmMedium = (params.get('utm_medium') || '').trim();
+      const utmCampaign = (params.get('utm_campaign') || '').trim();
+
+      if (ref) {
+        state.activeRefAgentId = ref;
+        state.utmSource = `Agen: ${ref}`;
+        addAudit('AGENT', `Atribusi referral terdeteksi dari URL: ${state.utmSource}.`);
+      } else if (utmSource) {
+        state.activeRefAgentId = null;
+        const secondary = utmCampaign || utmMedium || 'campaign';
+        state.utmSource = `${utmSource} / ${secondary}`;
+        addAudit('UTM', `Atribusi UTM terdeteksi dari URL: ${state.utmSource}.`);
+      } else {
+        state.activeRefAgentId = null;
+        state.utmSource = 'direct / organic';
+      }
+
+      const badge = document.getElementById('active-utm-badge');
+      if (badge) badge.textContent = state.utmSource;
+    }
+
+    // ---------------------------------------------------------
+    // 3. NAVIGATION & VIEW SWITCHING
+    // ---------------------------------------------------------
+    function switchView(viewId) {
+      state.activeView = viewId;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.add('active');
+
+      const activeKey = viewId === 'umrah-detail' ? 'umrah' : viewId;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const key = btn.dataset.nav;
+        const isActive = key === activeKey;
+        if (key === 'crm') {
+          btn.classList.toggle('bg-emeraldBrand/10', isActive);
+        } else {
+          btn.classList.toggle('bg-lightGreen', isActive);
+          btn.classList.toggle('text-deepEmerald', isActive);
+          btn.classList.toggle('text-charcoal/80', !isActive);
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const key = btn.dataset.mobileNav;
+        const isActive = key === activeKey;
+        if (key === 'crm') {
+          btn.classList.toggle('bg-emeraldBrand/15', isActive);
+          btn.classList.toggle('bg-emeraldBrand/5', !isActive);
+        } else {
+          btn.classList.toggle('bg-lightGreen', isActive);
+          btn.classList.toggle('text-deepEmerald', isActive);
+          btn.classList.toggle('text-charcoal', !isActive);
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewId === 'crm') renderAllCrm();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function focusFormInput(inputId, message) {
+      const input = document.getElementById(inputId);
+      if (input) {
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => input.focus(), 250);
+      }
+      if (message) showToast(message, 'info');
+    }
+
+    function openConsultShortcut() {
+      if (state.activeView === 'haji') {
+        focusFormInput('haji-name', 'Silakan lengkapi formulir konsultasi Haji Khusus.');
+      } else if (state.activeView === 'visa') {
+        focusFormInput('visa-name', 'Silakan lengkapi formulir pengajuan layanan Visa.');
+      } else {
+        openPackageDetail(state.activePkgId || umrahPackages[0].id);
+        showToast('Silakan lengkapi formulir singkat konsultasi paket.', 'info');
+      }
+    }
+
+    function handleQuickSearch(e) {
+      e.preventDefault();
+      const line = document.getElementById('qs-line').value;
+      const month = document.getElementById('qs-month').value;
+      if (line === 'umrah') {
+        state.umrahFilterDuration = 'all';
+        state.umrahFilterMonth = month;
+        const monthSelect = document.getElementById('umrah-month-filter');
+        if (monthSelect) monthSelect.value = month;
+        updateUmrahDurationButtons();
+        renderUmrahCatalog();
+        switchView('umrah');
+        if (month !== 'all') {
+          const monthLabel = document.querySelector(`#qs-month option[value="${month}"]`)?.textContent || month;
+          showToast(`Menampilkan Paket Umrah untuk ${monthLabel}.`, 'info');
+        } else {
+          showToast('Menampilkan semua Paket Umrah.', 'info');
+        }
+      } else {
+        switchView(line);
+        showToast(`Menampilkan layanan ${line.toUpperCase()}.`, 'info');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. RENDER HERO, PACKAGES, GALLERY & VISA CATALOG
+    // ---------------------------------------------------------
+    function renderHeroSchedule() {
+      const el = document.getElementById('hero-schedule-list');
+      if (!el) return;
+      const firstTwo = umrahPackages.slice(0, 2);
+      el.innerHTML = firstTwo.map((pkg, idx) => `
+        <div class="p-3.5 rounded-xl ${idx === 0 ? 'bg-lightGreen/70' : 'bg-warmWhite'} border border-emeraldBrand/10 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-heading font-bold text-deepEmerald text-sm flex flex-wrap items-center gap-1.5">
+              <span>${escapeHtml(pkg.name)}</span>
+              ${pkg.badge !== 'Tersedia' ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${escapeHtml(pkg.badgeColor)}">${escapeHtml(pkg.badge)}</span>` : ''}
+            </div>
+            <div class="text-xs text-charcoal/70 mt-0.5">${escapeHtml(pkg.dateText)} • ${escapeHtml(pkg.duration)} Hari • ${escapeHtml(pkg.airline.replace(' (Direct)', ''))}</div>
+          </div>
+          <button onclick="openPackageDetail('${escapeHtml(pkg.id)}')" class="text-xs font-semibold text-emeraldBrand hover:underline shrink-0">Detail →</button>
+        </div>
+      `).join('') + `
+        <div class="p-3.5 rounded-xl bg-warmWhite border border-emeraldBrand/10 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-heading font-bold text-deepEmerald text-sm">Program Haji Khusus</div>
+            <div class="text-xs text-charcoal/70 mt-0.5">Pendaftaran kuota &amp; konsultasi biaya</div>
+          </div>
+          <button onclick="switchView('haji')" class="text-xs font-semibold text-emeraldBrand hover:underline shrink-0">Info →</button>
+        </div>
+      `;
+    }
+
+    function createPackageCard(pkg) {
+      return `
+        <div class="bg-white rounded-2xl overflow-hidden border border-emeraldBrand/10 hover:border-softGold shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="bg-deepEmerald geo-pattern p-5 text-white relative">
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${escapeHtml(pkg.badgeColor)} mb-2">${escapeHtml(pkg.badge)}</span>
+            <h3 class="font-heading font-bold text-lg leading-snug">${escapeHtml(pkg.name)}</h3>
+            <div class="text-xs text-white/80 mt-1">${escapeHtml(pkg.dateText)} • ${escapeHtml(pkg.duration)} Hari</div>
+          </div>
+          <div class="p-5 flex-grow flex flex-col text-xs space-y-2.5">
+            <div class="flex justify-between gap-2"><span class="text-charcoal/60">Maskapai</span><span class="font-semibold text-deepEmerald text-right">${escapeHtml(pkg.airline)}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-charcoal/60">Hotel Makkah</span><span class="font-semibold text-charcoal text-right">${escapeHtml(pkg.hotelMakkah)}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-charcoal/60">Hotel Madinah</span><span class="font-semibold text-charcoal text-right">${escapeHtml(pkg.hotelMadinah)}</span></div>
+            <div class="pt-3 mt-auto border-t border-gray-100 flex items-end justify-between">
+              <div>
+                <div class="text-[11px] text-charcoal/60">Mulai dari (Quad)</div>
+                <div class="font-heading font-extrabold text-lg text-emeraldBrand">${escapeHtml(pkg.priceQuad)}</div>
+              </div>
+              <button onclick="openPackageDetail('${escapeHtml(pkg.id)}')" class="bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold px-4 py-2 rounded-xl transition">Lihat Detail</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeFeatured() {
+      document.getElementById('home-featured-packages').innerHTML = umrahPackages.map(createPackageCard).join('');
+    }
+
+    // GALERI FOTO — PLACEHOLDER (ganti dengan foto dokumentasi asli)
+    const galleryPlaceholders = [
+      { caption: 'Pelepasan Keberangkatan Jamaah', tone: 'from-deepEmerald to-emeraldBrand' },
+      { caption: 'Manasik Umrah Akbar', tone: 'from-emeraldBrand to-deepEmerald' },
+      { caption: 'Praktik Thawaf & Sa\u2019i', tone: 'from-softGold/70 to-deepEmerald' },
+      { caption: 'Bimbingan di Masjidil Haram', tone: 'from-deepEmerald to-softGold/70' },
+      { caption: 'City Tour & Ziarah Sejarah', tone: 'from-emeraldBrand to-softGold/60' },
+      { caption: 'Foto Bersama Rombongan', tone: 'from-deepEmerald to-emeraldBrand' },
+      { caption: 'Pembagian Perlengkapan Ibadah', tone: 'from-softGold/70 to-emeraldBrand' },
+      { caption: 'Sesi Konsultasi Paket', tone: 'from-emeraldBrand to-deepEmerald' }
+    ];
+
+    function renderPhotoGallery() {
+      const el = document.getElementById('photo-gallery-grid');
+      if (!el) return;
+      el.innerHTML = galleryPlaceholders.map(g => `
+        <div class="relative aspect-square rounded-2xl overflow-hidden bg-gradient-to-br ${g.tone} group">
+          <div class="absolute inset-0 flex items-center justify-center opacity-40">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <circle cx="12" cy="13" r="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/60 to-transparent">
+            <span class="text-white text-[11px] font-semibold leading-tight">${escapeHtml(g.caption)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateUmrahDurationButtons() {
+      document.querySelectorAll('.u-filter').forEach(btn => {
+        if (btn.dataset.umrahFilter === state.umrahFilterDuration) {
+          btn.className = 'u-filter px-4 py-2 rounded-xl text-xs font-semibold bg-deepEmerald text-white';
+        } else {
+          btn.className = 'u-filter px-4 py-2 rounded-xl text-xs font-semibold bg-lightGreen text-deepEmerald hover:bg-emeraldBrand/15';
+        }
+      });
+    }
+
+    function renderUmrahCatalog() {
+      const grid = document.getElementById('umrah-catalog-grid');
+      if (!grid) return;
+      const list = umrahPackages.filter(p => {
+        const matchDuration = state.umrahFilterDuration === 'all' || String(p.duration) === state.umrahFilterDuration;
+        const matchMonth = state.umrahFilterMonth === 'all' || p.month === state.umrahFilterMonth;
+        return matchDuration && matchMonth;
+      });
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl p-8 border border-emeraldBrand/10 text-center">
+            <p class="text-sm font-semibold text-deepEmerald">Belum ada paket untuk kombinasi durasi dan bulan tersebut.</p>
+            <button onclick="resetUmrahFilters()" class="mt-3 px-4 py-2 rounded-xl bg-lightGreen hover:bg-emeraldBrand/15 text-deepEmerald text-xs font-semibold transition">Tampilkan Semua Paket</button>
+          </div>
+        `;
+        return;
+      }
+      grid.innerHTML = list.map(createPackageCard).join('');
+    }
+
+    function filterUmrah(duration) {
+      state.umrahFilterDuration = duration;
+      updateUmrahDurationButtons();
+      renderUmrahCatalog();
+    }
+
+    function filterUmrahByMonth(month) {
+      state.umrahFilterMonth = month;
+      renderUmrahCatalog();
+    }
+
+    function resetUmrahFilters() {
+      state.umrahFilterDuration = 'all';
+      state.umrahFilterMonth = 'all';
+      const monthSelect = document.getElementById('umrah-month-filter');
+      if (monthSelect) monthSelect.value = 'all';
+      updateUmrahDurationButtons();
+      renderUmrahCatalog();
+    }
+
+    function renderPackageDetailContent(pkgId) {
+      const pkg = umrahPackages.find(p => p.id === pkgId) || umrahPackages[0];
+      state.activePkgId = pkg.id;
+      const container = document.getElementById('umrah-detail-content');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl overflow-hidden border border-emeraldBrand/10 shadow-sm">
+            <div class="bg-deepEmerald geo-pattern text-white p-6">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${escapeHtml(pkg.badgeColor)}">${escapeHtml(pkg.badge)}</span>
+                <span class="text-[11px] text-white/75">Diperbarui: ${escapeHtml(pkg.updatedAt)}</span>
+              </div>
+              <h1 class="font-heading font-extrabold text-2xl sm:text-3xl">${escapeHtml(pkg.name)}</h1>
+              <p class="text-sm text-white/80 mt-1">${escapeHtml(pkg.dateText)} • ${escapeHtml(pkg.duration)} Hari • ${escapeHtml(pkg.route)}</p>
+            </div>
+            <div class="p-6">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Pilihan Harga per Tipe Kamar</h3>
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-lightGreen border border-emeraldBrand/15">
+                  <div class="text-[11px] text-charcoal/70">Quad (4 Org)</div>
+                  <div class="font-heading font-bold text-deepEmerald text-sm mt-1">${escapeHtml(pkg.priceQuad)}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-warmWhite border border-gray-200">
+                  <div class="text-[11px] text-charcoal/70">Triple (3 Org)</div>
+                  <div class="font-heading font-bold text-deepEmerald text-sm mt-1">${escapeHtml(pkg.priceTriple)}</div>
+                </div>
+                <div class="p-3 rounded-xl bg-warmWhite border border-gray-200">
+                  <div class="text-[11px] text-charcoal/70">Double (2 Org)</div>
+                  <div class="font-heading font-bold text-deepEmerald text-sm mt-1">${escapeHtml(pkg.priceDouble)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
+            <h3 class="font-heading font-bold text-deepEmerald text-lg mb-3">Itinerary Perjalanan</h3>
+            <ul class="space-y-2.5 text-sm text-charcoal/80">
+              ${pkg.itinerary.map(item => `<li class="flex gap-2.5"><span class="text-softGold font-bold">•</span><span>${escapeHtml(item)}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10">
+              <div class="font-heading font-bold text-emeraldBrand text-sm mb-2">Termasuk dalam Paket</div>
+              <ul class="space-y-1.5 text-charcoal/80">${pkg.included.map(i => `<li>✓ ${escapeHtml(i)}</li>`).join('')}</ul>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-gray-200">
+              <div class="font-heading font-bold text-deepEmerald text-sm mb-2">Belum Termasuk</div>
+              <ul class="space-y-1.5 text-charcoal/80">${pkg.excluded.map(i => `<li>– ${escapeHtml(i)}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl p-6 border border-softGold/50 shadow-md sticky top-24">
+            <div class="text-xs font-bold text-emeraldBrand uppercase tracking-wider mb-1">Konsultasi Paket Umrah</div>
+            <h3 class="font-heading font-bold text-xl text-deepEmerald">Jadwalkan Konsultasi Paket</h3>
+            <p class="text-xs text-charcoal/70 mt-1 mb-4">Paket terpilih otomatis. Submit menghasilkan <strong>Lead ID</strong> dan masuk ke CRM Demo.</p>
+            <form onsubmit="submitUmrahForm(event, '${escapeHtml(pkg.id)}')" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-deepEmerald mb-1">Paket yang Dipilih</label>
+                <input readonly value="${escapeHtml(pkg.name)}" class="w-full rounded-xl bg-lightGreen border border-emeraldBrand/20 px-3.5 py-2.5 text-xs font-semibold text-deepEmerald">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-deepEmerald mb-1">Nama Lengkap *</label>
+                <input required id="umrah-name" type="text" placeholder="Contoh: Dewi Kartika" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-deepEmerald mb-1">Nomor WhatsApp *</label>
+                <input required id="umrah-wa" type="tel" placeholder="0812xxxxxxxx" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Jumlah Jamaah</label>
+                  <input id="umrah-pax" type="number" min="1" value="2" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-deepEmerald mb-1">Kota Berangkat</label>
+                  <input id="umrah-city" type="text" placeholder="Opsional" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+              </div>
+              <button type="submit" class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-3 rounded-xl text-sm transition">
+                Kirim Inquiry &amp; Dapatkan Lead ID
+              </button>
+            </form>
+            <div id="umrah-confirm" class="hidden mt-4 p-4 rounded-xl bg-lightGreen border border-emeraldBrand/30 text-xs"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPackageDetail(pkgId) {
+      renderPackageDetailContent(pkgId);
+      switchView('umrah-detail');
+    }
+
+    function renderVisaCatalog() {
+      const activeVisas = visaServices.filter(v => v.active);
+      const listEl = document.getElementById('visa-catalog-list');
+      if (!listEl) return;
+      if (!activeVisas.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 text-xs text-charcoal/70 text-center">Semua layanan visa sedang dinonaktifkan di CMS Admin.</div>`;
+      } else {
+        listEl.innerHTML = activeVisas.map(v => `
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs font-semibold text-emeraldBrand">${escapeHtml(v.country)}</div>
+                <h3 class="font-heading font-bold text-lg text-deepEmerald">${escapeHtml(v.type)}</h3>
+              </div>
+              <span class="text-[11px] bg-lightGreen text-deepEmerald px-2.5 py-1 rounded-full font-semibold">${escapeHtml(v.estTime)}</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3 mb-3 text-xs">
+              <div class="p-3 rounded-xl bg-lightGreen/60 border border-emeraldBrand/10">
+                <div class="text-charcoal/60">Biaya Jasa Amirah</div>
+                <div class="font-heading font-bold text-deepEmerald text-sm mt-0.5">${escapeHtml(v.serviceFee)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-warmWhite border border-gray-200">
+                <div class="text-charcoal/60">Biaya Resmi (Terpisah)</div>
+                <div class="font-heading font-bold text-deepEmerald text-sm mt-0.5">${escapeHtml(v.officialFee)}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal/75">
+              <span><span class="font-semibold text-deepEmerald">Dokumen utama:</span> ${v.docs.map(escapeHtml).join(', ')}.</span>
+              <button type="button" onclick="selectVisaForForm('${escapeJsAttr(v.country + ' — ' + v.type)}')" class="text-emeraldBrand font-semibold hover:underline shrink-0">Ajukan Layanan Ini →</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const sel = document.getElementById('visa-type');
+      if (sel) {
+        const currentVal = sel.value;
+        sel.innerHTML = activeVisas.map(v => {
+          const val = `${v.country} — ${v.type}`;
+          return `<option value="${escapeHtml(val)}">${escapeHtml(val)}</option>`;
+        }).join('') || `<option value="">Belum ada layanan aktif</option>`;
+        if (activeVisas.some(v => `${v.country} — ${v.type}` === currentVal)) {
+          sel.value = currentVal;
+        }
+      }
+    }
+
+    function selectVisaForForm(val) {
+      const sel = document.getElementById('visa-type');
+      if (sel) sel.value = val;
+      focusFormInput('visa-name', `Layanan "${val}" dipilih pada formulir.`);
+    }
+
+    // ---------------------------------------------------------
+    // 5. FORM SUBMISSIONS (LIVE STATE TO CRM & AUDIT LOG)
+    // ---------------------------------------------------------
+    function submitUmrahForm(e, pkgId) {
+      e.preventDefault();
+      const pkg = umrahPackages.find(p => p.id === pkgId);
+      const pkgName = pkg ? pkg.name : 'Paket Umrah';
+      const name = document.getElementById('umrah-name').value.trim();
+      const wa = document.getElementById('umrah-wa').value.trim();
+      const pax = Math.max(1, parseInt(document.getElementById('umrah-pax').value, 10) || 1);
+      const city = document.getElementById('umrah-city').value.trim() || '-';
+      const leadId = generateLeadId();
+      state.leads.unshift({
+        leadId,
+        time: nowString(),
+        name,
+        wa,
+        line: 'Umrah',
+        product: pkgName,
+        pax,
+        city,
+        plan: pkg ? pkg.dateText : '-',
+        source: state.utmSource,
+        agentId: state.activeRefAgentId,
+        sales: 'Belum Ditugaskan',
+        status: 'Baru',
+        note: city !== '-' ? `Berangkat dari ${city}` : '',
+        nextFollowup: defaultFollowupDate(),
+        paid: false,
+        paidVerifiedAt: null
+      });
+      const detailText = `${pax} jamaah${city !== '-' ? `, berangkat dari ${city}` : ''}`;
+      addAudit('LEAD', `Lead ID ${leadId} masuk (Umrah: ${pkgName}, ${detailText}) oleh ${name}.`);
+      const box = document.getElementById('umrah-confirm');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="font-bold text-deepEmerald mb-1">Inquiry Berhasil Dicatat (${escapeHtml(leadId)})</div>
+        <p class="text-charcoal/80 mb-2">Data tersimpan di sistem CRM (${escapeHtml(detailText)}). Anda dapat melanjutkan ke WhatsApp resmi kami.</p>
+        <div class="flex flex-col gap-2 mb-2">
+          <button type="button" id="umrah-wa-btn" class="w-full bg-emeraldBrand text-white font-semibold py-2 rounded-lg">Lanjut Chat WhatsApp (${escapeHtml(leadId)})</button>
+          <button type="button" onclick="switchView('crm'); switchCrmTab('leads')" class="w-full bg-white border border-emeraldBrand/30 text-deepEmerald font-semibold py-2 rounded-lg">Lihat di CRM Demo →</button>
+        </div>
+        <div class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 p-2 rounded-lg">
+          <strong>Catatan:</strong> Klik WhatsApp dicatat sebagai <em>event minat</em>, bukan bukti pesan terkirim.
+        </div>
+      `;
+      const waBtn = document.getElementById('umrah-wa-btn');
+      if (waBtn) {
+        waBtn.addEventListener('click', () => trackWhatsAppClick(leadId, pkgName));
+      }
+      showToast(`Inquiry tercatat dengan Lead ID ${leadId}`, 'success');
+      e.target.reset();
+    }
+
+    function submitHajiForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('haji-name').value.trim();
+      const wa = document.getElementById('haji-wa').value.trim();
+      const program = document.getElementById('haji-program').value;
+      const pax = Math.max(1, parseInt(document.getElementById('haji-pax').value, 10) || 1);
+      const plan = document.getElementById('haji-plan').value;
+      const note = document.getElementById('haji-note').value.trim();
+      const leadId = generateLeadId();
+      state.leads.unshift({
+        leadId,
+        time: nowString(),
+        name,
+        wa,
+        line: 'Haji Khusus',
+        product: program,
+        pax,
+        city: '-',
+        plan,
+        source: state.utmSource,
+        agentId: state.activeRefAgentId,
+        sales: 'Belum Ditugaskan',
+        status: 'Baru',
+        note,
+        nextFollowup: defaultFollowupDate(),
+        paid: false,
+        paidVerifiedAt: null
+      });
+      addAudit('LEAD', `Lead ID ${leadId} masuk (Haji Khusus: ${program}, ${pax} jamaah, ${plan}) oleh ${name}.`);
+      const box = document.getElementById('haji-confirm');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="font-bold text-deepEmerald">Inquiry Haji Khusus Dicatat (${escapeHtml(leadId)})</div>
+        <p class="mt-1 mb-2">Data masuk ke CRM secara real-time (${escapeHtml(pax)} jamaah • ${escapeHtml(plan)}).</p>
+        <button type="button" onclick="switchView('crm'); switchCrmTab('leads')" class="w-full bg-deepEmerald text-white font-semibold py-2 rounded-lg">Buka Pipeline CRM →</button>
+      `;
+      showToast(`Inquiry Haji Khusus tercatat (${leadId})`, 'success');
+      e.target.reset();
+    }
+
+    function submitVisaForm(e) {
+      e.preventDefault();
+      const vType = document.getElementById('visa-type').value;
+      if (!vType) {
+        showToast('Belum ada layanan visa yang aktif di CMS Admin.', 'warn');
+        return;
+      }
+      const name = document.getElementById('visa-name').value.trim();
+      const wa = document.getElementById('visa-wa').value.trim();
+      const travelDate = document.getElementById('visa-date').value || '-';
+      const pax = Math.max(1, parseInt(document.getElementById('visa-pax').value, 10) || 1);
+      const note = document.getElementById('visa-note').value.trim();
+      const leadId = generateLeadId();
+      state.leads.unshift({
+        leadId,
+        time: nowString(),
+        name,
+        wa,
+        line: 'Visa',
+        product: vType,
+        pax,
+        city: '-',
+        plan: travelDate,
+        source: state.utmSource,
+        agentId: state.activeRefAgentId,
+        sales: 'Admin Visa',
+        status: 'Baru',
+        note: note || (travelDate !== '-' ? `Rencana berangkat: ${travelDate} (${pax} pemohon)` : ''),
+        nextFollowup: defaultFollowupDate(),
+        paid: false,
+        paidVerifiedAt: null
+      });
+      const detailText = `${pax} pemohon${travelDate !== '-' ? `, rencana ${travelDate}` : ''}`;
+      addAudit('LEAD', `Lead ID ${leadId} masuk (Visa: ${vType}, ${detailText}) oleh ${name}.`);
+      const box = document.getElementById('visa-confirm');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="font-bold text-deepEmerald">Inquiry Visa Dicatat (${escapeHtml(leadId)})</div>
+        <p class="mt-1 mb-2">Petugas Visa akan menindaklanjuti berdasarkan estimasi proses terbaru (${escapeHtml(detailText)}).</p>
+        <button type="button" onclick="switchView('crm'); switchCrmTab('leads')" class="w-full bg-deepEmerald text-white font-semibold py-2 rounded-lg">Buka Pipeline CRM →</button>
+      `;
+      showToast(`Inquiry Visa tercatat (${leadId})`, 'success');
+      e.target.reset();
+    }
+
+    function submitAgentForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('ag-name').value.trim();
+      const wa = document.getElementById('ag-wa').value.trim();
+      const email = document.getElementById('ag-email').value.trim();
+      const city = document.getElementById('ag-city').value.trim();
+
+      state.agents.unshift({
+        id: 'PENDING',
+        name,
+        wa,
+        email,
+        city,
+        verified: false,
+        contractUntil: '-',
+        status: 'Pending Verifikasi Admin'
+      });
+      addAudit('AGENT', `Pendaftaran calon agen baru: ${name} (${city}, ${email}).`);
+      const box = document.getElementById('ag-confirm');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="font-bold text-deepEmerald mb-1">Pendaftaran Agen Diterima</div>
+        <p class="text-charcoal/80 mb-2">Data <strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}) masuk ke daftar <strong>Pending Verifikasi</strong>.</p>
+        <button type="button" onclick="switchView('crm'); switchCrmTab('portal')" class="w-full bg-deepEmerald text-white font-semibold py-2 rounded-lg">Buka Tab Portal Agen &amp; Verifikasi →</button>
+      `;
+      showToast('Pendaftaran agen berhasil diajukan!', 'success');
+      e.target.reset();
+    }
+
+    function submitAgentPortalLead(e) {
+      e.preventDefault();
+      const sel = document.getElementById('portal-agent-select');
+      const agentId = sel ? sel.value : '';
+      if (!agentId) {
+        showToast('Belum ada agen aktif terverifikasi.', 'warn');
+        return;
+      }
+      const name = document.getElementById('ap-name').value.trim();
+      const wa = document.getElementById('ap-wa').value.trim();
+      const [line, product] = document.getElementById('ap-line').value.split('|');
+      const pax = Math.max(1, parseInt(document.getElementById('ap-pax').value, 10) || 1);
+      const leadId = generateLeadId();
+
+      state.leads.unshift({
+        leadId,
+        time: nowString(),
+        name,
+        wa,
+        line,
+        product,
+        pax,
+        city: '-',
+        plan: '-',
+        source: `Agen: ${agentId}`,
+        agentId,
+        sales: 'Belum Ditugaskan',
+        status: 'Baru',
+        note: `Diinput langsung oleh agen ${agentId} melalui Portal Agen.`,
+        nextFollowup: defaultFollowupDate(),
+        paid: false,
+        paidVerifiedAt: null
+      });
+      addAudit('AGENT', `Agen ${agentId} menginput Lead ${leadId} (${line}: ${product}, ${pax} pax) atas nama ${name}.`);
+      renderKpis();
+      renderLeadsTable();
+      renderPortalPreview();
+      showToast(`Lead ${leadId} berhasil dicatat untuk ${agentId}!`, 'success');
+      e.target.reset();
+    }
+
+    // ---------------------------------------------------------
+    // 6. TRACKING EVENTS (WHATSAPP & SOCIAL MEDIA)
+    // ---------------------------------------------------------
+    function trackWhatsAppClick(ref, context) {
+      state.waClicks++;
+      addAudit('WA_CLICK', `Klik tombol WhatsApp dicatat sebagai event minat (${ref} — ${context}).`);
+      showToast('Event klik WhatsApp dicatat sebagai minat (bukan bukti pesan terkirim).', 'warn');
+      if (state.activeView === 'crm') renderKpis();
+    }
+
+    function trackSocialClick(platform) {
+      const s = socialLinks.find(x => x.platform === platform);
+      const urlInfo = s ? ` → ${s.url}` : '';
+      addAudit('SOCIAL', `Klik kanal media sosial resmi: ${platform}${urlInfo}.`);
+      showToast(`Analytics Event: Klik menuju ${platform} dicatat.`, 'info');
+    }
+
+    // ---------------------------------------------------------
+    // 7. DEMO SISTEM / CRM, PORTAL AGEN, CMS & AUDIT LOG
+    // ---------------------------------------------------------
+    function switchCrmTab(tab) {
+      document.querySelectorAll('.crm-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`crm-panel-${tab}`);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.crm-tab-btn').forEach(b => {
+        b.className = b.dataset.crmTab === tab
+          ? 'crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-deepEmerald text-white whitespace-nowrap'
+          : 'crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap';
+      });
+    }
+
+    function renderKpis() {
+      const total = state.leads.length;
+      const contacted = state.leads.filter(l => l.status !== 'Baru').length;
+      const qualified = state.leads.filter(l => ['Potensial', 'Follow-up', 'Booking', 'Menang'].includes(l.status)).length;
+      const booking = state.leads.filter(l => ['Booking', 'Menang'].includes(l.status)).length;
+      const paidLeads = state.leads.filter(l => l.paid === true);
+      const paidPax = paidLeads.reduce((sum, l) => sum + (Number(l.pax) || 1), 0);
+
+      document.getElementById('kpi-wa-clicks').textContent = state.waClicks;
+      document.getElementById('kpi-inquiries').textContent = total;
+      document.getElementById('kpi-contact-rate').textContent = total ? Math.round((contacted / total) * 100) + '%' : '0%';
+      document.getElementById('kpi-qualified').textContent = qualified;
+      document.getElementById('kpi-booking').textContent = booking;
+      document.getElementById('kpi-paid-pax').textContent = paidPax;
+      document.getElementById('kpi-paid-leads').textContent = paidLeads.length;
+
+      // Source breakdown
+      const srcCounts = {};
+      state.leads.forEach(l => {
+        const src = String(l.source || '');
+        const key = src.startsWith('Agen:') ? 'Agen / Referral' :
+          src.toLowerCase().includes('tiktok') ? 'TikTok / Medsos' :
+            src.toLowerCase().includes('google') ? 'Google / SEO' :
+              (src && src !== 'direct / organic') ? src :
+                'Direct / Organik';
+        srcCounts[key] = (srcCounts[key] || 0) + 1;
+      });
+      document.getElementById('kpi-source-breakdown').innerHTML = Object.entries(srcCounts).map(([k, v]) => {
+        const pct = total ? Math.round((v / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between mb-1"><span class="font-medium text-charcoal/80">${escapeHtml(k)}</span><strong class="text-deepEmerald">${v} lead (${pct}%)</strong></div>
+            <div class="h-2 rounded-full bg-lightGreen overflow-hidden"><div class="h-full rounded-full bg-emeraldBrand" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('') || `<p class="text-charcoal/60">Belum ada data prospek.</p>`;
+
+      // Line breakdown
+      const lineCounts = { Umrah: 0, 'Haji Khusus': 0, Visa: 0 };
+      state.leads.forEach(l => { lineCounts[l.line] = (lineCounts[l.line] || 0) + 1; });
+      document.getElementById('kpi-line-breakdown').innerHTML = Object.entries(lineCounts).map(([k, v]) => {
+        const pct = total ? Math.round((v / total) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between mb-1"><span class="font-medium text-charcoal/80">${escapeHtml(k)}</span><strong class="text-deepEmerald">${v} lead (${pct}%)</strong></div>
+            <div class="h-2 rounded-full bg-lightGreen overflow-hidden"><div class="h-full rounded-full bg-deepEmerald" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateLeadField(index, field, value) {
+      const lead = state.leads[index];
+      if (!lead) return;
+      lead[field] = value;
+      // Penting: status "Menang" TIDAK otomatis mengubah paid / Paid Pax!
+      addAudit('CRM', `${lead.leadId}: ${field} diubah → "${value}".`);
+      renderKpis();
+      renderLeadsTable();
+      renderPortalPreview();
+      if (field === 'status' && value === 'Menang' && !lead.paid) {
+        showToast(`Status ${lead.leadId} → Menang. Klik "Verifikasi Finance" agar terhitung sebagai Paid Pax.`, 'warn');
+      } else {
+        showToast(`Data ${lead.leadId} diperbarui.`, 'success');
+      }
+    }
+
+    function verifyFinance(index) {
+      const lead = state.leads[index];
+      if (!lead) return;
+      lead.paid = true;
+      lead.paidVerifiedAt = nowString();
+      addAudit('FINANCE', `Pembayaran ${lead.leadId} (${lead.name}, ${lead.pax || 1} pax) terverifikasi Finance → Paid Pax.`);
+      renderKpis();
+      renderLeadsTable();
+      renderPortalPreview();
+      showToast(`Pembayaran ${lead.leadId} (${lead.pax || 1} pax) terverifikasi Finance!`, 'success');
+    }
+
+    function refundFinance(index) {
+      const lead = state.leads[index];
+      if (!lead) return;
+      lead.paid = false;
+      lead.paidVerifiedAt = null;
+      addAudit('FINANCE', `Pembayaran ${lead.leadId} (${lead.name}) ditandai Batal / Refund — Paid Pax disesuaikan.`);
+      renderKpis();
+      renderLeadsTable();
+      renderPortalPreview();
+      showToast(`Status pembayaran ${lead.leadId} dikembalikan (Refund/Batal).`, 'warn');
+    }
+
+    function renderLeadsTable() {
+      const statuses = ['Baru', 'Dihubungi', 'Potensial', 'Follow-up', 'Booking', 'Menang', 'Tidak Lanjut'];
+      const pics = ['Belum Ditugaskan', 'Sales A', 'Sales B', 'Admin Visa'];
+      const fLine = document.getElementById('crm-filter-line')?.value || 'all';
+      const fStatus = document.getElementById('crm-filter-status')?.value || 'all';
+
+      const filtered = state.leads
+        .map((l, idx) => ({ l, idx }))
+        .filter(({ l }) => (fLine === 'all' || l.line === fLine) && (fStatus === 'all' || l.status === fStatus));
+
+      const tbody = document.getElementById('crm-leads-tbody');
+      const mobileCards = document.getElementById('crm-leads-cards');
+      if (!tbody || !mobileCards) return;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-charcoal/60">Tidak ada prospek sesuai filter.</td></tr>`;
+        mobileCards.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs text-charcoal/60 border border-emeraldBrand/10">Tidak ada prospek sesuai filter.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(({ l, idx }) => `
+        <tr class="hover:bg-lightGreen/40 align-top">
+          <td class="px-4 py-3 whitespace-nowrap">
+            <div class="font-mono font-bold text-deepEmerald">${escapeHtml(l.leadId)}</div>
+            <div class="text-[11px] text-charcoal/60">${escapeHtml(l.time)}</div>
+          </td>
+          <td class="px-4 py-3 min-w-[160px]">
+            <div class="font-semibold text-charcoal">${escapeHtml(l.name)}</div>
+            <div class="text-[11px] text-charcoal/60">${escapeHtml(l.wa)}</div>
+            <div class="text-[10px] text-emeraldBrand font-semibold mt-0.5">${escapeHtml(l.pax || 1)} pax • Rencana: ${escapeHtml(l.plan || '-')}</div>
+            ${l.city && l.city !== '-' ? `<div class="text-[10px] text-charcoal/55">Kota: ${escapeHtml(l.city)}</div>` : ''}
+          </td>
+          <td class="px-4 py-3 min-w-[170px]">
+            <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-lightGreen text-emeraldBrand mb-1">${escapeHtml(l.line)}</span>
+            <div class="text-charcoal/85 font-medium">${escapeHtml(l.product)}</div>
+            <div class="text-[10px] text-charcoal/55 mt-0.5">Sumber: ${escapeHtml(l.source)}</div>
+          </td>
+          <td class="px-4 py-3">
+            <select onchange="updateLeadField(${idx}, 'sales', this.value)" class="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs text-deepEmerald">
+              ${pics.map(p => `<option value="${escapeHtml(p)}" ${l.sales === p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-4 py-3">
+            <select onchange="updateLeadField(${idx}, 'status', this.value)" class="rounded-lg border border-gray-200 bg-white px-2 py-1.5 text-xs font-semibold text-deepEmerald">
+              ${statuses.map(s => `<option value="${escapeHtml(s)}" ${l.status === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-4 py-3 space-y-1.5 min-w-[215px]">
+            <input type="text" value="${escapeHtml(l.note || '')}" onchange="updateLeadField(${idx}, 'note', this.value)" placeholder="Catatan follow-up..." class="w-full rounded-lg border border-gray-200 px-2.5 py-1.5 text-[11px]">
+            <div class="flex items-center gap-1.5 text-[10px] text-charcoal/65">
+              <span>Follow-up:</span>
+              <input type="date" value="${escapeHtml(l.nextFollowup || '')}" onchange="updateLeadField(${idx}, 'nextFollowup', this.value)" class="rounded border border-gray-200 px-1.5 py-0.5 text-[10px]">
+            </div>
+          </td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            ${l.paid
+          ? `<div class="space-y-1">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-[11px]">✓ Paid (${escapeHtml(l.pax || 1)} pax)</span>
+                  <div class="text-[10px] text-charcoal/50">${escapeHtml(l.paidVerifiedAt || '')}</div>
+                  <button type="button" onclick="refundFinance(${idx})" class="text-[10px] text-red-700 hover:underline font-medium">Tandai Refund</button>
+                 </div>`
+          : `<button type="button" onclick="verifyFinance(${idx})" class="bg-softGold/30 hover:bg-softGold text-deepEmerald font-bold px-3 py-1.5 rounded-lg text-[11px] transition">Verifikasi Finance</button>`
+        }
+          </td>
+        </tr>
+      `).join('');
+
+      mobileCards.innerHTML = filtered.map(({ l, idx }) => `
+        <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/15 shadow-sm space-y-3 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-mono font-bold text-deepEmerald text-sm">${escapeHtml(l.leadId)}</div>
+              <div class="text-[11px] text-charcoal/60">${escapeHtml(l.time)}</div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-lightGreen text-emeraldBrand shrink-0">${escapeHtml(l.line)}</span>
+          </div>
+          <div>
+            <div class="font-bold text-charcoal text-sm">${escapeHtml(l.name)} <span class="text-xs font-semibold text-emeraldBrand">(${escapeHtml(l.pax || 1)} pax)</span></div>
+            <div class="text-charcoal/70 mt-0.5">${escapeHtml(l.wa)} • ${escapeHtml(l.product)}</div>
+            <div class="text-[11px] text-charcoal/60 mt-0.5">Sumber: <strong>${escapeHtml(l.source)}</strong> • Rencana: ${escapeHtml(l.plan || '-')}</div>
+          </div>
+          <div>
+            <label class="block text-[10px] text-charcoal/60 font-semibold mb-1">Catatan Follow-Up</label>
+            <input type="text" value="${escapeHtml(l.note || '')}" onchange="updateLeadField(${idx}, 'note', this.value)" placeholder="Tulis catatan follow-up..." class="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs">
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-charcoal/60 font-semibold mb-1">Sales PIC</label>
+              <select onchange="updateLeadField(${idx}, 'sales', this.value)" class="w-full rounded-xl border border-gray-200 bg-white px-2.5 py-2 text-xs text-deepEmerald">
+                ${pics.map(p => `<option value="${escapeHtml(p)}" ${l.sales === p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-charcoal/60 font-semibold mb-1">Next Follow-Up</label>
+              <input type="date" value="${escapeHtml(l.nextFollowup || '')}" onchange="updateLeadField(${idx}, 'nextFollowup', this.value)" class="w-full rounded-xl border border-gray-200 px-2 py-2 text-xs">
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <select onchange="updateLeadField(${idx}, 'status', this.value)" class="flex-grow rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-xs font-semibold text-deepEmerald min-w-[130px]">
+              ${statuses.map(s => `<option value="${escapeHtml(s)}" ${l.status === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+            </select>
+            ${l.paid
+          ? `<button type="button" onclick="refundFinance(${idx})" class="px-3 py-2.5 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-[11px] shrink-0">✓ Paid (${escapeHtml(l.pax || 1)} pax) • Refund</button>`
+          : `<button type="button" onclick="verifyFinance(${idx})" class="bg-softGold text-deepEmerald font-bold px-3 py-2.5 rounded-xl text-[11px] shrink-0">Verifikasi Finance</button>`
+        }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPortalAgentProductOptions() {
+      const sel = document.getElementById('ap-line');
+      if (!sel) return;
+      const currentVal = sel.value;
+      const options = [
+        ...umrahPackages.map(p => ({ val: `Umrah|${p.name}`, label: p.name })),
+        { val: 'Haji Khusus|Haji Khusus Reguler', label: 'Haji Khusus Reguler' },
+        { val: 'Haji Khusus|Haji Khusus VIP', label: 'Haji Khusus VIP' },
+        ...visaServices.filter(v => v.active).map(v => ({ val: `Visa|${v.country} — ${v.type}`, label: `${v.country} — ${v.type}` }))
+      ];
+      sel.innerHTML = options.map(o => `<option value="${escapeHtml(o.val)}">${escapeHtml(o.label)}</option>`).join('');
+      if (options.some(o => o.val === currentVal)) sel.value = currentVal;
+    }
+
+    function verifyAgent(idx) {
+      const ag = state.agents[idx];
+      if (!ag || ag.verified) return;
+      const newId = generateAgentId();
+      ag.id = newId;
+      ag.verified = true;
+      ag.contractUntil = oneYearLaterString();
+      ag.status = 'Aktif (Kontrak 12 Bln)';
+      addAudit('AGENT', `Admin memverifikasi ${ag.name} (${ag.email}) → Agent ID ${newId} diterbitkan.`);
+      renderAgentsList();
+      renderPortalPreview();
+      showToast(`Agen ${ag.name} disetujui dengan Agent ID ${newId}!`, 'success');
+    }
+
+    function renderAgentsList() {
+      const listEl = document.getElementById('agents-list');
+      if (listEl) {
+        listEl.innerHTML = state.agents.map((a, idx) => `
+          <div class="p-3.5 rounded-xl bg-lightGreen/60 border border-emeraldBrand/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-deepEmerald">${escapeHtml(a.name)} <span class="font-mono text-emeraldBrand">(${escapeHtml(a.id)})</span></div>
+              <div class="text-charcoal/70 mt-0.5 break-all">${escapeHtml(a.city)} • ${escapeHtml(a.wa)}${a.email ? ` • ${escapeHtml(a.email)}` : ''}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${a.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(a.status)}</span>
+              ${!a.verified ? `<button type="button" onclick="verifyAgent(${idx})" class="bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold px-3 py-1.5 rounded-lg text-[11px] transition">Setujui &amp; Terbitkan ID</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const sel = document.getElementById('portal-agent-select');
+      if (sel) {
+        const currentVal = sel.value;
+        const activeAgents = state.agents.filter(a => a.verified);
+        sel.innerHTML = activeAgents.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.id)} — ${escapeHtml(a.name)}</option>`).join('');
+        if (activeAgents.some(a => a.id === currentVal)) sel.value = currentVal;
+      }
+    }
+
+    function renderPortalPreview() {
+      const sel = document.getElementById('portal-agent-select');
+      const selectedId = sel ? sel.value : 'AG-014';
+      const ag = state.agents.find(a => a.id === selectedId) || state.agents.find(a => a.verified);
+      const card = document.getElementById('portal-agent-card');
+      const leadsBox = document.getElementById('portal-agent-leads');
+      if (!card || !leadsBox) return;
+      if (!ag) {
+        card.innerHTML = `<p class="text-xs text-charcoal/60">Belum ada agen aktif terverifikasi.</p>`;
+        leadsBox.innerHTML = '';
+        return;
+      }
+      const refUrl = `https://amirah.id/?ref=${ag.id}`;
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="font-heading font-extrabold text-2xl text-deepEmerald">${escapeHtml(ag.id)}</div>
+          <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-semibold">Aktif</span>
+        </div>
+        <div class="text-sm font-semibold text-charcoal">${escapeHtml(ag.name)} (${escapeHtml(ag.city)})</div>
+        <div class="text-xs text-charcoal/70 mt-1">Kontrak berlaku hingga: <strong>${escapeHtml(ag.contractUntil || '20 Desember 2027')}</strong> (12 bulan)</div>
+        <div class="mt-4 pt-4 border-t border-gray-100">
+          <label class="block text-[11px] font-semibold text-charcoal/60 uppercase mb-1.5">Referral Link Unik</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input readonly value="${escapeHtml(refUrl)}" class="flex-grow bg-lightGreen border border-emeraldBrand/15 rounded-xl px-3 py-2 text-xs font-mono text-deepEmerald">
+            <button type="button" onclick="copyText('${escapeJsAttr(refUrl)}', 'Referral link agen disalin ke clipboard!')" class="bg-deepEmerald hover:bg-emeraldBrand text-white text-xs font-semibold px-4 py-2 rounded-xl shrink-0">Salin</button>
+          </div>
+        </div>
+      `;
+
+      const agentLeads = state.leads.filter(l => l.agentId === ag.id || l.source === `Agen: ${ag.id}`);
+      if (!agentLeads.length) {
+        leadsBox.innerHTML = `<p class="text-charcoal/60">Belum ada prospek tercatat atas nama <strong>${escapeHtml(ag.id)}</strong>. Gunakan form di sebelah kiri untuk menguji.</p>`;
+      } else {
+        leadsBox.innerHTML = agentLeads.map(l => `
+          <div class="p-3 rounded-xl bg-warmWhite border border-gray-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-deepEmerald"><span class="font-mono">${escapeHtml(l.leadId)}</span> — ${escapeHtml(l.name)} (${escapeHtml(l.pax || 1)} pax)</div>
+              <div class="text-[11px] text-charcoal/65">${escapeHtml(l.line)}: ${escapeHtml(l.product)}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-lightGreen text-deepEmerald font-semibold text-[10px]">${escapeHtml(l.status)}</span>
+              ${l.paid ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Paid</span>` : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold text-[10px]">Belum Verifikasi</span>`}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderCmsPanel() {
+      const pkgEditor = document.getElementById('cms-packages-editor');
+      if (pkgEditor) {
+        pkgEditor.innerHTML = umrahPackages.map((p, idx) => `
+          <div class="p-4 rounded-xl bg-lightGreen/50 border border-emeraldBrand/10 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="font-bold text-deepEmerald text-sm">${escapeHtml(p.name)}</div>
+                <div class="text-[10px] text-charcoal/55">ID: <span class="font-mono">${escapeHtml(p.id)}</span> • Update: <span id="cms-pkg-updated-${idx}">${escapeHtml(p.updatedAt)}</span></div>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${escapeHtml(p.badgeColor)}">${escapeHtml(p.badge)}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-5">
+                <label for="cms-pkg-name-${idx}" class="block text-[10px] text-charcoal/60 mb-0.5 font-semibold">Nama Paket</label>
+                <input id="cms-pkg-name-${idx}" type="text" value="${escapeHtml(p.name)}" class="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-xs text-deepEmerald font-semibold">
+              </div>
+              <div class="sm:col-span-4">
+                <label for="cms-pkg-date-${idx}" class="block text-[10px] text-charcoal/60 mb-0.5 font-semibold">Tanggal Berangkat</label>
+                <input id="cms-pkg-date-${idx}" type="text" value="${escapeHtml(p.dateText)}" class="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-xs">
+              </div>
+              <div class="sm:col-span-3">
+                <label for="cms-pkg-status-${idx}" class="block text-[10px] text-charcoal/60 mb-0.5 font-semibold">Status</label>
+                <select id="cms-pkg-status-${idx}" class="w-full rounded-lg border border-gray-200 bg-white px-2 py-2 text-xs font-semibold text-deepEmerald">
+                  <option value="Tersedia" ${p.badge === 'Tersedia' ? 'selected' : ''}>Tersedia</option>
+                  <option value="Terbatas" ${p.badge === 'Terbatas' ? 'selected' : ''}>Terbatas</option>
+                  <option value="Penuh" ${p.badge === 'Penuh' ? 'selected' : ''}>Penuh</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label for="cms-pkg-quad-${idx}" class="block text-[10px] text-charcoal/60 mb-0.5 font-semibold">Harga Quad</label>
+                <input id="cms-pkg-quad-${idx}" type="text" value="${escapeHtml(p.priceQuad)}" class="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-xs font-semibold text-emeraldBrand">
+              </div>
+              <div>
+                <label for="cms-pkg-triple-${idx}" class="block text-[10px] text-charcoal/60 mb-0.5 font-semibold">Harga Triple</label>
+                <input id="cms-pkg-triple-${idx}" type="text" value="${escapeHtml(p.priceTriple)}" class="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-xs font-semibold text-deepEmerald">
+              </div>
+              <div>
+                <label for="cms-pkg-double-${idx}" class="block text-[10px] text-charcoal/60 mb-0.5 font-semibold">Harga Double</label>
+                <input id="cms-pkg-double-${idx}" type="text" value="${escapeHtml(p.priceDouble)}" class="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-xs font-semibold text-deepEmerald">
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="openPackageDetail('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg bg-white border border-emeraldBrand/25 text-deepEmerald font-semibold text-[11px] hover:bg-lightGreen transition">Lihat Paket →</button>
+              <button type="button" onclick="saveCmsPackage(${idx})" class="px-4 py-1.5 rounded-lg bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold text-[11px] transition">Simpan Paket</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const visaEditor = document.getElementById('cms-visa-editor');
+      if (visaEditor) {
+        visaEditor.innerHTML = visaServices.map((v, idx) => `
+          <div class="p-3.5 rounded-xl bg-warmWhite border border-gray-200 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-deepEmerald">${escapeHtml(v.country)} — ${escapeHtml(v.type)}</div>
+              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer">
+                <input type="checkbox" ${v.active ? 'checked' : ''} onchange="toggleCmsVisa(${idx}, this.checked)" class="rounded border-gray-300 text-emeraldBrand">
+                <span class="${v.active ? 'text-emeraldBrand' : 'text-charcoal/50'}">${v.active ? 'Aktif' : 'Nonaktif'}</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <span class="block text-[10px] text-charcoal/60 mb-0.5">Biaya Jasa</span>
+                <input type="text" value="${escapeHtml(v.serviceFee)}" onchange="updateCmsVisaFee(${idx}, 'serviceFee', this.value)" class="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs">
+              </div>
+              <div>
+                <span class="block text-[10px] text-charcoal/60 mb-0.5">Biaya Resmi</span>
+                <input type="text" value="${escapeHtml(v.officialFee)}" onchange="updateCmsVisaFee(${idx}, 'officialFee', this.value)" class="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs">
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const socialEditor = document.getElementById('cms-social-editor');
+      if (socialEditor) {
+        socialEditor.innerHTML = socialLinks.map((s, idx) => `
+          <div>
+            <label for="cms-soc-${idx}" class="block text-[11px] font-semibold text-deepEmerald mb-0.5">${escapeHtml(s.platform)}</label>
+            <input id="cms-soc-${idx}" type="text" value="${escapeHtml(s.url)}" class="w-full rounded-lg border border-gray-200 px-2.5 py-2 text-xs font-mono">
+          </div>
+        `).join('');
+      }
+    }
+
+    function saveCmsPackage(idx) {
+      const pkg = umrahPackages[idx];
+      if (!pkg) return;
+
+      const newName = (document.getElementById(`cms-pkg-name-${idx}`)?.value || '').trim();
+      const newDate = (document.getElementById(`cms-pkg-date-${idx}`)?.value || '').trim();
+      const newStatus = document.getElementById(`cms-pkg-status-${idx}`)?.value || pkg.badge;
+      const newQuad = (document.getElementById(`cms-pkg-quad-${idx}`)?.value || '').trim();
+      const newTriple = (document.getElementById(`cms-pkg-triple-${idx}`)?.value || '').trim();
+      const newDouble = (document.getElementById(`cms-pkg-double-${idx}`)?.value || '').trim();
+
+      if (!newName || !newQuad) {
+        showToast('Nama paket dan Harga Quad wajib diisi.', 'warn');
+        return;
+      }
+
+      const changes = [];
+      if (newName !== pkg.name) { changes.push(`nama → "${newName}"`); pkg.name = newName; }
+      if (newDate && newDate !== pkg.dateText) { changes.push(`jadwal → ${newDate}`); pkg.dateText = newDate; }
+      if (newQuad !== pkg.priceQuad) { changes.push(`Quad → ${newQuad}`); pkg.priceQuad = newQuad; }
+      if (newTriple && newTriple !== pkg.priceTriple) { changes.push(`Triple → ${newTriple}`); pkg.priceTriple = newTriple; }
+      if (newDouble && newDouble !== pkg.priceDouble) { changes.push(`Double → ${newDouble}`); pkg.priceDouble = newDouble; }
+      if (newStatus !== pkg.badge) {
+        changes.push(`status → ${newStatus}`);
+        pkg.badge = newStatus;
+        pkg.badgeColor = newStatus === 'Tersedia' ? 'bg-emerald-100 text-emerald-800' :
+          newStatus === 'Terbatas' ? 'bg-amber-100 text-amber-800' :
+            'bg-red-100 text-red-800';
+      }
+
+      if (!changes.length) {
+        showToast('Tidak ada perubahan pada paket tersebut.', 'info');
+        return;
+      }
+
+      pkg.updatedAt = nowString();
+      const badgeEl = document.getElementById('hero-update-badge');
+      if (badgeEl) badgeEl.textContent = `Update ${new Date().toLocaleDateString('id-ID', { month: 'short', year: 'numeric' })}`;
+
+      renderHeroSchedule();
+      renderHomeFeatured();
+      renderUmrahCatalog();
+      if (state.activePkgId === pkg.id) renderPackageDetailContent(pkg.id);
+      renderPortalAgentProductOptions();
+      renderCmsPanel();
+      addAudit('CMS', `Paket "${pkg.name}" diperbarui (${changes.join(', ')}).`);
+      showToast(`Perubahan paket "${pkg.name}" tersimpan tanpa ubah kode!`, 'success');
+    }
+
+    function toggleCmsVisa(idx, active) {
+      visaServices[idx].active = active;
+      renderVisaCatalog();
+      renderPortalAgentProductOptions();
+      renderCmsPanel();
+      addAudit('CMS', `Layanan Visa "${visaServices[idx].type}" diubah menjadi ${active ? 'Aktif' : 'Nonaktif'}.`);
+      showToast(`Layanan Visa ${visaServices[idx].type} sekarang ${active ? 'Aktif' : 'Nonaktif'}.`, 'info');
+    }
+
+    function updateCmsVisaFee(idx, field, val) {
+      const cleaned = val.trim();
+      if (!cleaned) return;
+      visaServices[idx][field] = cleaned;
+      renderVisaCatalog();
+      addAudit('CMS', `${field === 'serviceFee' ? 'Biaya jasa' : 'Biaya resmi'} "${visaServices[idx].type}" diperbarui → ${cleaned}.`);
+      showToast('Biaya layanan Visa berhasil diperbarui!', 'success');
+    }
+
+    function saveCmsSocials() {
+      socialLinks.forEach((s, idx) => {
+        const el = document.getElementById(`cms-soc-${idx}`);
+        if (el) s.url = el.value.trim();
+      });
+      addAudit('CMS', 'Admin memperbarui tautan 5 akun media sosial resmi.');
+      showToast('URL media sosial resmi berhasil disimpan!', 'success');
+    }
+
+    function setAuditFilter(type) {
+      state.auditFilter = type;
+      document.querySelectorAll('.aud-btn').forEach(btn => {
+        btn.className = btn.dataset.aud === type
+          ? 'aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-deepEmerald text-white whitespace-nowrap'
+          : 'aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap';
+      });
+      renderAuditLogs();
+    }
+
+    function renderAuditLogs() {
+      const list = state.auditFilter === 'all' ? state.auditLogs : state.auditLogs.filter(l => l.type === state.auditFilter);
+      const el = document.getElementById('audit-log-list');
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = `<p class="text-xs text-charcoal/60 py-4 text-center">Belum ada catatan aktivitas untuk filter <strong>${escapeHtml(state.auditFilter)}</strong>.</p>`;
+        return;
+      }
+      el.innerHTML = list.map(log => `
+        <div class="p-2.5 rounded-xl bg-warmWhite border border-gray-200 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-2.5">
+          <div class="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-deepEmerald text-softGold">${escapeHtml(log.type)}</span>
+            <span class="text-[10px] text-charcoal/50 sm:hidden">${escapeHtml(log.time)}</span>
+          </div>
+          <span class="text-charcoal/85 flex-grow leading-snug">${escapeHtml(log.text)}</span>
+          <span class="hidden sm:inline text-[10px] text-charcoal/50 shrink-0 whitespace-nowrap">${escapeHtml(log.time)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAllCrm() {
+      renderKpis();
+      renderLeadsTable();
+      renderAgentsList();
+      renderPortalPreview();
+      renderPortalAgentProductOptions();
+      renderCmsPanel();
+      renderAuditLogs();
+    }
+
+    // ---------------------------------------------------------
+    // INITIALIZE PAGE
+    // ---------------------------------------------------------
+    initAttributionFromUrl();
+    renderHeroSchedule();
+    renderHomeFeatured();
+    renderPhotoGallery();
+    filterUmrah('all');
+    renderVisaCatalog();
+    renderAllCrm();
+  </script>
+</body>
+
+</html>
