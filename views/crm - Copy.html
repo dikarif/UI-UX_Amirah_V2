@@ -1,0 +1,368 @@
+    <!-- ==================== LOGIN CRM ==================== -->
+    <section id="view-crm-login" class="view-section">
+      <div class="bg-deepEmerald geo-pattern text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+          <span
+            class="inline-block bg-softGold/20 text-softGold text-xs font-semibold px-3 py-0.5 rounded-full mb-1">Area
+            Terbatas</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Login Portal Internal</h1>
+          <p class="text-sm text-white/80 mt-1">Masuk dengan akun admin untuk mengakses CRM dan panel operasional.</p>
+        </div>
+      </div>
+
+      <div class="max-w-md mx-auto px-4 sm:px-6 py-10">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-emeraldBrand/10 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-11 h-11 rounded-xl bg-deepEmerald flex items-center justify-center border border-softGold/60 shrink-0">
+              <svg class="w-5 h-5 text-softGold" fill="none" stroke="currentColor" stroke-width="1.8"
+                viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 018 0v4" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-heading font-bold text-deepEmerald">Masuk ke CRM</h2>
+              <p class="text-xs text-charcoal/60">Khusus admin &amp; tim internal PT Amirah Indonesia Tour.</p>
+            </div>
+          </div>
+
+          <form id="crm-login-form" onsubmit="handleCrmLogin(event)" class="space-y-4">
+            <div>
+              <label for="crm-login-username"
+                class="block text-xs font-semibold text-deepEmerald mb-1.5">Username</label>
+              <input id="crm-login-username" name="username" type="text" value="admin" autocomplete="username" required
+                placeholder="Masukkan username"
+                class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+            </div>
+            <div>
+              <label for="crm-login-password"
+                class="block text-xs font-semibold text-deepEmerald mb-1.5">Password</label>
+              <input id="crm-login-password" name="password" type="password" value="admin" autocomplete="current-password"
+                required placeholder="Masukkan password"
+                class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+            </div>
+            <div id="crm-login-error" role="alert" aria-live="polite"
+              class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
+            <button type="submit"
+              class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-3 rounded-xl text-sm transition">Masuk
+              ke CRM</button>
+          </form>
+
+          <div class="mt-5 p-3 rounded-xl bg-lightGreen border border-emeraldBrand/15 text-xs text-charcoal/70">
+            <strong class="text-deepEmerald">Akun demo:</strong> username <span
+              class="font-mono font-semibold">admin</span> • password <span
+              class="font-mono font-semibold">admin</span>
+          </div>
+
+          <button type="button" onclick="switchView('home')"
+            class="w-full mt-4 text-xs font-semibold text-emeraldBrand hover:underline">← Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: DEMO SISTEM / CRM & PORTAL AGEN ==================== -->
+    <section id="view-crm" class="view-section">
+      <div class="bg-deepEmerald text-white py-7 sm:py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span
+              class="inline-block bg-softGold/20 text-softGold text-xs font-semibold px-3 py-0.5 rounded-full mb-1">Pratinjau
+              Panel Operasional</span>
+            <h1 class="text-xl sm:text-3xl font-extrabold">Portal Internal</h1>
+            <p class="text-xs sm:text-sm text-white/75 mt-1">Ringkasan performa prospek, transaksi jamaah, kemitraan
+              agen, dan pengelolaan konten.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchView('umrah')"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20">+
+              Uji Umrah</button>
+            <button onclick="switchView('visa')"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/20">+
+              Uji Visa</button>
+            <button onclick="switchView('agen')"
+              class="px-3.5 py-2 rounded-xl bg-softGold text-deepEmerald text-xs font-bold">+ Uji Daftar Agen</button>
+            <button onclick="logoutCrm()"
+              class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-100 text-xs font-semibold border border-red-300/30">Keluar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Internal Sub-tabs  -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 border-b border-gray-200">
+          <button onclick="switchCrmTab('kpi')" data-crm-tab="kpi"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-deepEmerald text-white whitespace-nowrap">Dashboard
+            KPI</button>
+          <button onclick="switchCrmTab('leads')" data-crm-tab="leads"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">Pipeline
+            Prospek / CRM</button>
+          <button onclick="switchCrmTab('portal')" data-crm-tab="portal"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">Portal
+            Agen &amp; Verifikasi</button>
+          <button onclick="switchCrmTab('cms')" data-crm-tab="cms"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">CMS
+            Admin (Paket, Visa & Media Sosial)</button>
+          <button onclick="switchCrmTab('audit')" data-crm-tab="audit"
+            class="crm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen whitespace-nowrap">Audit
+            Log</button>
+        </div>
+
+        <!-- TAB 1: KPI DASHBOARD -->
+        <div id="crm-panel-kpi" class="crm-panel space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Visitor</div>
+              <div class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">1.240</div>
+              <div class="text-[10px] text-emeraldBrand mt-1">Bulan berjalan</div>
+            </div>
+            <div class="bg-amber-50/50 rounded-2xl p-4 border border-amber-200 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-amber-800 uppercase">Klik WA (Minat)</div>
+              <div id="kpi-wa-clicks" class="font-heading font-extrabold text-2xl text-amber-700 mt-1">0</div>
+              <div class="text-[10px] text-amber-700/80 mt-1">Bukan bukti pesan terkirim</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Inquiry Masuk</div>
+              <div id="kpi-inquiries" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] text-emeraldBrand mt-1">Total Lead ID tercatat</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Contact Rate</div>
+              <div id="kpi-contact-rate" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0%</div>
+              <div class="text-[10px] text-charcoal/60 mt-1">Sudah dihubungi sales</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Qualified</div>
+              <div id="kpi-qualified" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] text-charcoal/60 mt-1">Potensial / Follow-up+</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/60 uppercase">Booking</div>
+              <div id="kpi-booking" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] text-charcoal/60 mt-1">Status Booking / Menang</div>
+            </div>
+            <div
+              class="bg-deepEmerald text-white rounded-2xl p-4 shadow-sm col-span-2 sm:col-span-1 lg:col-span-2 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-softGold uppercase">Paid Pax (Jamaah
+                  Terverifikasi)</span>
+                <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/80">Finance Verified</span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="kpi-paid-pax" class="font-heading font-extrabold text-3xl text-white">0</span>
+                <span class="text-xs text-white/75">pax (<span id="kpi-paid-leads">0</span> transaksi)</span>
+              </div>
+              <div class="text-[10px] text-white/70 mt-1">Dihitung dari <strong>jumlah pax</strong> yang sudah klik
+                <em>Verifikasi Finance</em> (bukan sekadar status Menang).
+              </div>
+            </div>
+          </div>
+
+          <!-- Source & Lini Breakdown -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Asal Prospek (Source Attribution)</h3>
+              <div id="kpi-source-breakdown" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Distribusi per Lini Bisnis</h3>
+              <div id="kpi-line-breakdown" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10">
+            <h3 class="font-heading font-bold text-deepEmerald text-sm mb-1.5">Definisi Data &amp; Metrik</h3>
+            <p class="text-xs text-charcoal/75 leading-relaxed">
+              Angka Pengunjung, Klik WhatsApp, Prospek Masuk, Booking, dan Jamaah Terverifikasi dihitung terpisah.
+              Perubahan status menjadi Terkonfirmasi/Booking tidak otomatis menambah jumlah Jamaah Terverifikasi sebelum
+              pembayaran divalidasi oleh tim Keuangan.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 2: PIPELINE CRM -->
+        <div id="crm-panel-leads" class="crm-panel hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden">
+            <div
+              class="p-4 sm:p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Daftar Prospek / Leads (Live State)</h3>
+                <p class="text-xs text-charcoal/60 mt-0.5">Assign Sales PIC, ubah status, isi catatan, atur tanggal
+                  follow-up, dan verifikasi Finance secara terpisah.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="crm-filter-line" onchange="renderLeadsTable()" aria-label="Filter lini bisnis"
+                  class="rounded-xl border border-gray-200 bg-lightGreen/50 px-3 py-2 text-xs font-semibold text-deepEmerald">
+                  <option value="all">Semua Lini</option>
+                  <option value="Umrah">Umrah</option>
+                  <option value="Haji Khusus">Haji Khusus</option>
+                  <option value="Visa">Visa</option>
+                </select>
+                <select id="crm-filter-status" onchange="renderLeadsTable()" aria-label="Filter status pipeline"
+                  class="rounded-xl border border-gray-200 bg-lightGreen/50 px-3 py-2 text-xs font-semibold text-deepEmerald">
+                  <option value="all">Semua Status</option>
+                  <option value="Baru">Baru</option>
+                  <option value="Dihubungi">Dihubungi</option>
+                  <option value="Potensial">Potensial</option>
+                  <option value="Follow-up">Follow-up</option>
+                  <option value="Booking">Booking</option>
+                  <option value="Menang">Menang</option>
+                  <option value="Tidak Lanjut">Tidak Lanjut</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Mobile Card View (<= 768px) -->
+            <div id="crm-leads-cards" class="md:hidden p-3 space-y-3 bg-warmWhite/60"></div>
+
+            <!-- Desktop Table View (> 768px) -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[1080px]">
+                <thead class="bg-lightGreen text-deepEmerald text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3 font-bold">Lead ID &amp; Waktu</th>
+                    <th class="px-4 py-3 font-bold">Nama, Kontak &amp; Detail</th>
+                    <th class="px-4 py-3 font-bold">Lini, Produk &amp; Sumber</th>
+                    <th class="px-4 py-3 font-bold">Sales PIC</th>
+                    <th class="px-4 py-3 font-bold">Status Pipeline</th>
+                    <th class="px-4 py-3 font-bold">Catatan &amp; Next Follow-Up</th>
+                    <th class="px-4 py-3 font-bold">Verifikasi Finance</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-leads-tbody" class="divide-y divide-gray-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PORTAL AGEN & VERIFIKASI -->
+        <div id="crm-panel-portal" class="crm-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Portal Agen Preview (Dynamic) -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-softGold/40 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase text-emeraldBrand">Simulasi Portal Agen</span>
+                  <select id="portal-agent-select" onchange="renderPortalPreview()" aria-label="Pilih akun agen aktif"
+                    class="rounded-xl border border-emeraldBrand/25 bg-lightGreen px-3 py-1.5 text-xs font-semibold text-deepEmerald"></select>
+                </div>
+                <div id="portal-agent-card"></div>
+              </div>
+
+              <!-- Quick Agent Lead Submission -->
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h4 class="font-heading font-bold text-deepEmerald text-sm mb-1">Input Prospek via Portal Agen</h4>
+                <p class="text-[11px] text-charcoal/65 mb-3">Ringkasan performa prospek, transaksi jamaah, kemitraan
+                  agen, dan pengelolaan konten.</p>
+                <form onsubmit="submitAgentPortalLead(event)" class="space-y-2.5 text-xs">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input required id="ap-name" type="text" placeholder="Nama calon jamaah *"
+                      class="w-full rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                    <input required id="ap-wa" type="tel" placeholder="No. WhatsApp *"
+                      class="w-full rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <select id="ap-line" aria-label="Pilih produk prospek agen"
+                      class="rounded-xl border border-gray-200 px-3 py-2.5 bg-white focus:ring-2 focus:ring-emeraldBrand focus:outline-none sm:col-span-2"></select>
+                    <input id="ap-pax" type="number" min="1" value="1" placeholder="Pax"
+                      class="rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                  <button type="submit"
+                    class="w-full bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-2.5 rounded-xl transition">Kirim
+                    Lead Atas Nama Agen Ini</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right: Daftar Agen & Verifikasi Admin -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h3 class="font-heading font-bold text-deepEmerald mb-1">Daftar Agen &amp; Verifikasi Admin</h3>
+                <p class="text-xs text-charcoal/60 mb-4">Klik <strong>Setujui &amp; Terbitkan ID</strong> pada agen
+                  Pending untuk menguji verifikasi (menerbitkan Agent ID permanen &amp; kontrak 12 bulan).</p>
+                <div id="agents-list" class="space-y-3 text-xs"></div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Prospek &amp; Penjualan Tercatat untuk
+                  Agen Terpilih</h3>
+                <div id="portal-agent-leads" class="space-y-2.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CMS ADMIN (Simulasi) -->
+        <div id="crm-panel-cms" class="crm-panel hidden space-y-6">
+          <div class="p-4 rounded-2xl bg-lightGreen border border-emeraldBrand/15 text-xs text-charcoal/80">
+            <strong class="text-deepEmerald">Pembagian Hak Akses :</strong> Di sistem produksi, modul ini
+            dipisah per akun pribadi (<em>Admin Website</em>, <em>Sales</em>, <em>Finance</em>, <em>Owner /
+              Direksi</em>) dengan autentikasi &amp; MFA. Perubahan di simulasi ini langsung memperbarui Beranda,
+            Katalog Umrah, Detail Paket, Dropdown Portal Agen, dan Layanan Visa.
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+                <div>
+                  <h3 class="font-heading font-bold text-deepEmerald">Ubah Paket, Harga &amp; Status Umrah (Tanpa Kode)
+                  </h3>
+                  <p class="text-[11px] text-charcoal/60 mt-0.5">Ubah nama paket, tanggal keberangkatan, harga kamar
+                    (Quad/Triple/Double), atau status lalu klik <strong>Simpan Paket</strong>.</p>
+                </div>
+                <div id="cms-packages-editor" class="space-y-3.5 text-xs"></div>
+              </div>
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+                <h3 class="font-heading font-bold text-deepEmerald">Kelola Layanan Visa (Biaya &amp; Status Aktif)</h3>
+                <div id="cms-visa-editor" class="space-y-3 text-xs"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-3">
+                <h3 class="font-heading font-bold text-deepEmerald">Tautan Media Sosial Resmi</h3>
+                <p class="text-xs text-charcoal/60">Admin dapat memperbarui URL 5 akun resmi Amirah langsung dari panel
+                  ini tanpa mengubah kode website.</p>
+                <div id="cms-social-editor" class="space-y-2.5 text-xs"></div>
+                <button onclick="saveCmsSocials()"
+                  class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-2.5 rounded-xl text-xs transition mt-2 min-h-[42px]">Simpan
+                  Perubahan URL Medsos</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: AUDIT LOG -->
+        <div id="crm-panel-audit" class="crm-panel hidden">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Audit Trail Aktivitas Sistem (Real-Time)</h3>
+                <p class="text-xs text-charcoal/60 mt-0.5">Mencatat submit form, perubahan CRM, verifikasi Finance &amp;
+                  Agen, perubahan CMS, klik WA, UTM &amp; media sosial.</p>
+              </div>
+            </div>
+            <div id="audit-filter-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <button onclick="setAuditFilter('all')" data-aud="all"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-deepEmerald text-white whitespace-nowrap">Semua</button>
+              <button onclick="setAuditFilter('LEAD')" data-aud="LEAD"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">LEAD</button>
+              <button onclick="setAuditFilter('CRM')" data-aud="CRM"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">CRM</button>
+              <button onclick="setAuditFilter('FINANCE')" data-aud="FINANCE"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">FINANCE</button>
+              <button onclick="setAuditFilter('AGENT')" data-aud="AGENT"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">AGENT</button>
+              <button onclick="setAuditFilter('CMS')" data-aud="CMS"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">CMS</button>
+              <button onclick="setAuditFilter('WA_CLICK')" data-aud="WA_CLICK"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">WA_CLICK</button>
+              <button onclick="setAuditFilter('SOCIAL')" data-aud="SOCIAL"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">SOCIAL</button>
+              <button onclick="setAuditFilter('UTM')" data-aud="UTM"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">UTM</button>
+            </div>
+            <div id="audit-log-list" class="space-y-2 text-xs max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>

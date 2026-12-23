@@ -1,0 +1,318 @@
+    <!-- ==================== VIEW 1: BERANDA (HOME) ==================== -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero Section -->
+      <div class="relative bg-deepEmerald geo-pattern text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <div
+                class="inline-flex items-center gap-2 bg-white/10 border border-softGold/40 text-softGold text-xs font-semibold px-3.5 py-1.5 rounded-full">
+                <span>Umrah • Haji Khusus • Visa Services</span>
+              </div>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                Perjalanan Ibadah Nyaman, Transparan, dan Terencana Bersama <span class="text-softGold">Amirah</span>
+              </h1>
+              <p class="text-white/80 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Informasi paket lengkap mulai dari hotel, maskapai, hingga jadwal dengan konsultasi langsung yang
+                responsif agar rencana ibadah Anda lebih tenang dan amanah.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="openConsultShortcut()"
+                  class="bg-emeraldBrand hover:bg-emerald-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-black/20 transition flex items-center justify-center gap-2">
+                  <span>Konsultasi Paket Umrah</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+                <button onclick="switchView('umrah')"
+                  class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+                  Lihat Paket & Jadwal
+                </button>
+              </div>
+              <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/75">
+                <span class="flex items-center gap-1.5"><span class="text-softGold">✓</span> Rincian harga & fasilitas
+                  jelas sejak awal</span>
+                <span class="flex items-center gap-1.5"><span class="text-softGold">✓</span> Pembayaran hanya ke
+                  rekening resmi perusahaan</span>
+                <span class="flex items-center gap-1.5"><span class="text-softGold">✓</span> Konsultasi cepat &
+                  responsif</span>
+              </div>
+            </div>
+
+            <!-- Hero Summary Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-white text-charcoal rounded-2xl p-6 shadow-2xl border border-softGold/30">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-xs font-bold uppercase tracking-wider text-emeraldBrand">Jadwal Terdekat</span>
+                  <span id="hero-update-badge"
+                    class="text-[11px] bg-lightGreen text-deepEmerald px-2.5 py-1 rounded-full font-semibold">Update Des
+                    2026</span>
+                </div>
+                <div id="hero-schedule-list" class="space-y-3">
+                  <!-- Populated by JS: renderHeroSchedule() -->
+                </div>
+                <div
+                  class="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-charcoal/70">
+                  <span>Butuh bantuan memilih?</span>
+                  <button onclick="trackWhatsAppClick('Hero Card', 'Beranda')"
+                    class="font-semibold text-emeraldBrand hover:underline">Chat WhatsApp Resmi →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Search / Filter Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+        <div class="bg-white rounded-2xl shadow-lg border border-emeraldBrand/10 p-4 sm:p-5">
+          <form onsubmit="handleQuickSearch(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-semibold text-deepEmerald mb-1">Lini Layanan</label>
+              <select id="qs-line"
+                class="w-full rounded-xl border border-gray-200 bg-lightGreen/50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+                <option value="umrah">Paket Umrah</option>
+                <option value="haji">Haji Khusus</option>
+                <option value="visa">Visa Services</option>
+              </select>
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-semibold text-deepEmerald mb-1">Perkiraan Bulan Keberangkatan</label>
+              <select id="qs-month"
+                class="w-full rounded-xl border border-gray-200 bg-lightGreen/50 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+                <option value="all">Semua Bulan Tersedia</option>
+                <option value="2027-02">Februari 2027</option>
+                <option value="2027-04">April 2027</option>
+                <option value="2027-05">Mei 2027</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit"
+                class="w-full bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                Cari Layanan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Partner Airlines Strip (ref: payungmadinah.id maskapai strip) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <p class="text-center text-[11px] font-semibold uppercase tracking-wider text-charcoal/50 mb-4">Maskapai
+          Penerbangan Mitra Perjalanan</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Saudia Airlines</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Garuda Indonesia</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Turkish Airlines</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Qatar Airways</span>
+          <span class="text-sm sm:text-base font-heading font-bold text-charcoal/40">Oman Air</span>
+        </div>
+      </div>
+
+      <!-- 3 Lini Bisnis Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Layanan Kami</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Pilihan Perjalanan Ibadah & Layanan
+            Resmi</h2>
+          <p class="text-sm text-charcoal/70 mt-2">Temukan program Umrah, Haji Khusus, dan pengurusan visa dengan
+            informasi transparan serta pendampingan tim kami.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 hover:border-softGold transition shadow-sm flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-deepEmerald">Paket Umrah</h3>
+            <p class="text-sm text-charcoal/75 mt-2 flex-grow">Katalog paket lengkap dengan harga per tipe kamar, hotel
+              Makkah & Madinah, maskapai, itinerary, dan status ketersediaan.</p>
+            <button onclick="switchView('umrah')"
+              class="mt-5 text-sm font-semibold text-emeraldBrand hover:text-deepEmerald flex items-center gap-1">Jelajahi
+              Paket Umrah →</button>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 hover:border-softGold transition shadow-sm flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-deepEmerald">Haji Khusus</h3>
+            <p class="text-sm text-charcoal/75 mt-2 flex-grow">Informasi program, tahapan pendaftaran, komponen biaya
+              transparan, serta konsultasi khusus bersama tim pembimbing.</p>
+            <button onclick="switchView('haji')"
+              class="mt-5 text-sm font-semibold text-emeraldBrand hover:text-deepEmerald flex items-center gap-1">Pelajari
+              Haji Khusus →</button>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 hover:border-softGold transition shadow-sm flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-deepEmerald">Visa Services</h3>
+            <p class="text-sm text-charcoal/75 mt-2 flex-grow">Katalog layanan visa dengan pemisahan biaya jasa & biaya
+              resmi, daftar dokumen, serta estimasi proses yang transparan.</p>
+            <button onclick="switchView('visa')"
+              class="mt-5 text-sm font-semibold text-emeraldBrand hover:text-deepEmerald flex items-center gap-1">Lihat
+              Layanan Visa →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Umrah Packages -->
+      <div class="bg-lightGreen/70 border-y border-emeraldBrand/10 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Pilihan Terbaik</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Paket Umrah Unggulan</h2>
+            </div>
+            <button onclick="switchView('umrah')"
+              class="text-sm font-semibold text-emeraldBrand hover:text-deepEmerald">Lihat Semua Paket →</button>
+          </div>
+          <div id="home-featured-packages" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Mengapa Memilih Amirah (ref: dreamtour.co "Keunggulan Kami") -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Keunggulan Kami</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Mengapa Memilih PT Amirah Indonesia
+            Tour?</h2>
+          <p class="text-sm text-charcoal/70 mt-2">Mengutamakan kenyamanan, keterbukaan harga, dan keamanan transaksi di
+            setiap perjalanan ibadah Anda.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V6m0 2v8m0 0v2" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Harga Transparan</div>
+            <p class="text-xs text-charcoal/70 mt-1">Rincian hotel, maskapai, dan biaya tertulis sejak awal, tanpa biaya
+              tersembunyi.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Legalitas Resmi</div>
+            <p class="text-xs text-charcoal/70 mt-1">Terdaftar PPIU No. [No. Izin Resmi] & PIHK No. [No. Izin Resmi]
+              Kementerian Agama RI.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Konsultasi Responsif</div>
+            <p class="text-xs text-charcoal/70 mt-1">Tim pembimbing siap menjawab pertanyaan melalui WhatsApp resmi
+              setiap hari kerja.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm text-center">
+            <div
+              class="w-11 h-11 rounded-xl bg-lightGreen text-emeraldBrand flex items-center justify-center mx-auto mb-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div class="font-heading font-bold text-sm text-deepEmerald">Pembayaran Aman</div>
+            <p class="text-xs text-charcoal/70 mt-1">Hanya ke rekening resmi a.n. <strong>PT Amirah Indonesia
+                Tour</strong> - tidak ada rekening pribadi.</p>
+          </div>
+        </div>
+
+        <!-- Testimoni Jamaah (ref: dreamtour.co "Apa Kata Jamaah Kami") -->
+        <div class="bg-lightGreen/60 rounded-3xl p-6 sm:p-10">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Testimoni</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-deepEmerald mt-1">Apa Kata Jamaah Kami</h2>
+            <p class="text-xs text-charcoal/60 mt-2">Kutipan di bawah ini adalah contoh tampilan untuk simulasi isi
+              dengan testimoni jamaah asli yang telah mendapat persetujuan.</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-softGold text-sm mb-2">★★★★★</div>
+              <p class="text-sm text-charcoal/80 leading-relaxed">"Rincian hotel dan jadwalnya jelas dari awal, jadi
+                keluarga di rumah juga tenang. Pembimbingnya sabar sekali menjawab pertanyaan kami."</p>
+              <div class="mt-4 text-xs font-semibold text-deepEmerald">Jamaah Umrah Syawal</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-softGold text-sm mb-2">★★★★★</div>
+              <p class="text-sm text-charcoal/80 leading-relaxed">"Pembayaran hanya lewat rekening resmi, jadi kami
+                merasa aman. Prosesnya tercatat rapi dari konsultasi sampai keberangkatan."</p>
+              <div class="mt-4 text-xs font-semibold text-deepEmerald">Jamaah Haji Khusus</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-softGold text-sm mb-2">★★★★★</div>
+              <p class="text-sm text-charcoal/80 leading-relaxed">"Paket Umrah Plus Turki-nya sepadan dengan fasilitas
+                yang dijanjikan. Hotel dekat Masjidil Haram seperti yang tertulis di katalog."</p>
+              <div class="mt-4 text-xs font-semibold text-deepEmerald">Jamaah Umrah Plus Turki</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Galeri Momen Jamaah — Placeholder (ref: galeri manasik payungmadinah & feed Instagram dreamtour.co) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand">Dokumentasi</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-deepEmerald mt-1">Galeri Momen Jamaah</h2>
+          </div>
+          <button onclick="trackSocialClick('Instagram')"
+            class="text-sm font-semibold text-emeraldBrand hover:text-deepEmerald">Lihat Lebih Banyak di Instagram
+            →</button>
+        </div>
+        <!-- <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 inline-block px-3 py-1 rounded-full mb-6">
+          Placeholder — ganti kotak di bawah dengan foto dokumentasi asli jamaah/kantor.</p> -->
+        <div id="photo-gallery-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Populated by JS: galleryPlaceholders -->
+        </div>
+      </div>
+
+      <!-- Official Social Media Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div
+          class="bg-deepEmerald rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <h3 class="font-heading font-bold text-lg">Terhubung dengan Kanal Resmi Amirah</h3>
+            <p class="text-xs text-white/75 mt-1">Klik ikon di bawah untuk menguji pencatatan <em>analytics event</em>
+              di Audit Log (URL dapat diubah admin dari CMS).</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="trackSocialClick('Instagram')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">Instagram</button>
+            <button onclick="trackSocialClick('Threads')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">Threads</button>
+            <button onclick="trackSocialClick('TikTok')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">TikTok</button>
+            <button onclick="trackSocialClick('Facebook')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">Facebook</button>
+            <button onclick="trackSocialClick('YouTube Official')"
+              class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-softGold hover:text-deepEmerald text-xs font-semibold transition border border-white/15">YouTube</button>
+          </div>
+        </div>
+      </div>
+    </section>

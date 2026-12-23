@@ -1,0 +1,1353 @@
+<!-- ==================== LOGIN CRM ==================== -->
+<section id="view-crm-login" class="view-section">
+  <div class="bg-deepEmerald geo-pattern text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <span class="inline-block bg-softGold/20 text-softGold text-xs font-semibold px-3 py-0.5 rounded-full mb-1">Area
+        Terbatas</span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold">Login Portal Internal</h1>
+      <p class="text-sm text-white/80 mt-1">Masuk dengan akun admin untuk mengakses CRM dan panel operasional.</p>
+    </div>
+  </div>
+
+  <div class="max-w-md mx-auto px-4 sm:px-6 py-10">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-emeraldBrand/10 shadow-sm">
+      <div class="flex items-center gap-3 mb-6">
+        <div
+          class="w-11 h-11 rounded-xl bg-deepEmerald flex items-center justify-center border border-softGold/60 shrink-0">
+          <svg class="w-5 h-5 text-softGold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 018 0v4" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-deepEmerald">Masuk ke CRM</h2>
+          <p class="text-xs text-charcoal/60">Khusus admin & tim internal PT Amirah Indonesia Tour.</p>
+        </div>
+      </div>
+
+      <form id="crm-login-form" onsubmit="handleCrmLogin(event)" class="space-y-4">
+        <div>
+          <label for="crm-login-username" class="block text-xs font-semibold text-deepEmerald mb-1.5">Username</label>
+          <input id="crm-login-username" name="username" type="text" value="admin" autocomplete="username" required
+            placeholder="Masukkan username"
+            class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+        </div>
+        <div>
+          <label for="crm-login-password" class="block text-xs font-semibold text-deepEmerald mb-1.5">Password</label>
+          <input id="crm-login-password" name="password" type="password" value="admin" autocomplete="current-password"
+            required placeholder="Masukkan password"
+            class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+        </div>
+        <div id="crm-login-error" role="alert" aria-live="polite"
+          class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"></div>
+        <button type="submit"
+          class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-3 rounded-xl text-sm transition">Masuk
+          ke CRM</button>
+      </form>
+
+      <div class="mt-5 p-3 rounded-xl bg-lightGreen border border-emeraldBrand/15 text-xs text-charcoal/70">
+        <strong class="text-deepEmerald">Akun demo:</strong> username <span class="font-mono font-semibold">admin</span>
+        • password <span class="font-mono font-semibold">admin</span>
+      </div>
+
+      <button type="button" onclick="switchView('home')"
+        class="w-full mt-4 text-xs font-semibold text-emeraldBrand hover:underline">← Kembali ke Beranda</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 6: PORTAL INTERNAL CRM (SIDEBAR 9 MENU) ==================== -->
+<section id="view-crm" class="view-section">
+  <div class="min-h-screen flex bg-warmWhite text-charcoal">
+    <!-- Backdrop Overlay (Mobile Drawer) -->
+    <div id="crm-sidebar-backdrop" onclick="toggleCrmSidebar(false)"
+      class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- ===== SIDEBAR KIRI ===== -->
+    <aside id="crm-sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-emeraldBrand/10 flex flex-col transform -translate-x-full transition-transform duration-200 ease-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen shrink-0">
+      <!-- Brand -->
+      <div class="px-5 py-4 flex items-center justify-between gap-3 border-b border-gray-100">
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            class="w-10 h-10 rounded-xl bg-deepEmerald flex items-center justify-center border border-softGold/50 shrink-0">
+            <svg class="w-5 h-5 text-softGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.5L20.5 7.25v9.5L12 21.5 3.5 16.75v-9.5L12 2.5z" />
+              <path d="M12 21.5V12m0 0l8.5-4.75M12 12L3.5 7.25" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-heading font-extrabold text-deepEmerald text-base leading-tight tracking-tight">AMIRAH
+            </div>
+            <div class="text-[11px] text-charcoal/55 leading-tight truncate">Portal Internal CRM</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleCrmSidebar(false)" aria-label="Tutup menu"
+          class="lg:hidden p-1.5 rounded-lg text-charcoal/60 hover:bg-lightGreen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigasi 9 Menu (5 Kelompok) -->
+      <nav aria-label="Menu Portal Internal CRM" class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <!-- UTAMA -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-charcoal/40">Utama</div>
+          <button type="button" onclick="switchCrmTab('kpi')" data-crm-tab="kpi"
+            class="crm-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-deepEmerald text-white transition text-left">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20h16M7 16v-5m5 5V6m5 10v-3" />
+            </svg>
+            <span class="truncate">Dashboard KPI</span>
+          </button>
+        </div>
+
+        <!-- PENJUALAN & TRANSAKSI -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-charcoal/40">Penjualan &
+            Transaksi</div>
+          <div class="space-y-0.5">
+            <button type="button" onclick="switchCrmTab('leads')" data-crm-tab="leads"
+              class="crm-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+              </svg>
+              <span class="truncate">Pipeline Prospek</span>
+            </button>
+            <button type="button" onclick="switchCrmTab('booking')" data-crm-tab="booking"
+              class="crm-tab-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <path d="M2 10h20" />
+                </svg>
+                <span class="truncate">Booking & Pembayaran</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KEAGENAN -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-charcoal/40">Keagenan</div>
+          <button type="button" onclick="switchCrmTab('portal')" data-crm-tab="portal"
+            class="crm-tab-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <span class="truncate">Agen & Verifikasi</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">1</span>
+          </button>
+        </div>
+
+        <!-- KATALOG & WEBSITE (CMS) -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-charcoal/40">Katalog &
+            Website (CMS)</div>
+          <div class="space-y-0.5">
+            <button type="button" onclick="switchCrmTab('cms')" data-crm-tab="cms"
+              class="crm-tab-btn w-full flex items-start gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8"
+                viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+              </svg>
+              <span class="min-w-0">
+                <span class="block truncate leading-snug">Paket & Layanan</span>
+                <span class="block text-[10px] opacity-65 font-normal truncate leading-tight mt-0.5">Umrah, Haji
+                  Khusus, Visa</span>
+              </span>
+            </button>
+            <button type="button" onclick="switchCrmTab('konten')" data-crm-tab="konten"
+              class="crm-tab-btn w-full flex items-start gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8"
+                viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+              </svg>
+              <span class="min-w-0">
+                <span class="block truncate leading-snug">Konten Website</span>
+                <span class="block text-[10px] opacity-65 font-normal truncate leading-tight mt-0.5">Banner, FAQ,
+                  Galeri, Medsos</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SISTEM -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-charcoal/40">Sistem</div>
+          <div class="space-y-0.5">
+            <button type="button" onclick="switchCrmTab('laporan')" data-crm-tab="laporan"
+              class="crm-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21.21 15.89A10 10 0 118 2.83" />
+                <path d="M22 12A10 10 0 0012 2v10z" />
+              </svg>
+              <span class="truncate">Laporan & Ekspor</span>
+            </button>
+            <button type="button" onclick="switchCrmTab('users')" data-crm-tab="users"
+              class="crm-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="10" rx="2" />
+                <path d="M7 11V7a5 5 0 0110 0v4" />
+              </svg>
+              <span class="truncate">User & Hak Akses</span>
+            </button>
+            <button type="button" onclick="switchCrmTab('audit')" data-crm-tab="audit"
+              class="crm-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-charcoal/80 hover:bg-lightGreen hover:text-deepEmerald transition text-left">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <path d="M9 12h6M9 16h4" />
+              </svg>
+              <span class="truncate">Audit Log</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Footer Sidebar -->
+      <div class="border-t border-gray-100 p-3 space-y-2 bg-white">
+        <button type="button" onclick="backToWebsiteFromCrm()"
+          class="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-charcoal/70 hover:text-deepEmerald hover:bg-lightGreen transition">
+          <span>←</span>
+          <span>Kembali ke Website</span>
+        </button>
+        <div class="pt-2 border-t border-gray-100 flex items-center justify-between gap-2 px-1.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div
+              class="w-9 h-9 rounded-full bg-deepEmerald text-white flex items-center justify-center font-heading font-bold text-xs shrink-0">
+              OA</div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-deepEmerald leading-tight truncate">Owner / Admin</div>
+              <div class="text-[10px] text-charcoal/55 leading-tight truncate">PT Amirah Indonesia Tour</div>
+            </div>
+          </div>
+          <button type="button" onclick="logoutCrm()" title="Keluar dari CRM" aria-label="Keluar dari CRM"
+            class="p-2 rounded-lg text-charcoal/45 hover:text-red-600 hover:bg-red-50 transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== AREA KONTEN KANAN ===== -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header
+        class="sticky top-0 z-30 bg-warmWhite/95 backdrop-blur border-b border-gray-200/70 px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="toggleCrmSidebar(true)" aria-label="Buka menu navigasi"
+              class="lg:hidden p-2 rounded-xl bg-white border border-gray-200 text-deepEmerald hover:bg-lightGreen shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 id="crm-page-title"
+                  class="font-heading font-extrabold text-lg sm:text-2xl text-deepEmerald leading-tight truncate">
+                  Dashboard KPI</h1>
+                <span id="crm-page-role"
+                  class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-lightGreen border border-emeraldBrand/15 text-[10px] font-semibold text-deepEmerald">Akses:
+                  Owner / Manajemen</span>
+              </div>
+              <p id="crm-page-subtitle" class="text-[11px] sm:text-xs text-charcoal/60 mt-0.5 truncate">Ringkasan
+                performa & operasional berdasarkan data real-time</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="crm-period-filter" aria-label="Filter periode laporan"
+              class="hidden sm:block rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-semibold text-deepEmerald shadow-sm focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+              <option value="2026-12" selected>Desember 2026</option>
+              <option value="2026-11">November 2026</option>
+              <option value="2026-q4">Kuartal 4 (2026)</option>
+              <option value="all">Semua Periode</option>
+            </select>
+            <button type="button" onclick="logoutCrm()"
+              class="hidden sm:inline-flex lg:hidden px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold border border-red-200">Keluar</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Panels Container -->
+      <main class="flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6 max-w-7xl w-full mx-auto">
+        <!-- Toast Notice untuk Tombol Demo Statis -->
+        <div id="crm-demo-toast" role="status" aria-live="polite"
+          class="hidden fixed bottom-5 right-5 z-50 max-w-xs rounded-xl bg-deepEmerald text-white text-xs font-medium px-4 py-3 shadow-lg border border-softGold/40">
+        </div>
+
+        <!-- ==================== PANEL 1: DASHBOARD KPI ==================== -->
+        <div id="crm-panel-kpi" class="crm-panel space-y-5 sm:space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/55 uppercase">Visitor</div>
+              <div class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">1.240</div>
+              <div class="text-[10px] sm:text-[11px] text-emeraldBrand mt-1">Bulan berjalan</div>
+            </div>
+            <div class="bg-amber-50/50 rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-amber-800 uppercase">Klik WA (Minat)</div>
+              <div id="kpi-wa-clicks" class="font-heading font-extrabold text-2xl text-amber-700 mt-1">0</div>
+              <div class="text-[10px] sm:text-[11px] text-amber-700/80 mt-1">Bukan bukti pesan terkirim</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/55 uppercase">Inquiry Masuk</div>
+              <div id="kpi-inquiries" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] sm:text-[11px] text-emeraldBrand mt-1">Total Lead ID tercatat</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/55 uppercase">Contact Rate</div>
+              <div id="kpi-contact-rate" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0%</div>
+              <div class="text-[10px] sm:text-[11px] text-charcoal/55 mt-1">Sudah dihubungi sales</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/55 uppercase">Qualified</div>
+              <div id="kpi-qualified" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] sm:text-[11px] text-charcoal/55 mt-1">Potensial / Follow-up+</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] sm:text-[11px] font-semibold text-charcoal/55 uppercase">Booking</div>
+              <div id="kpi-booking" class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">0</div>
+              <div class="text-[10px] sm:text-[11px] text-charcoal/55 mt-1">Status Booking / Menang</div>
+            </div>
+            <div
+              class="bg-deepEmerald text-white rounded-2xl p-4 sm:p-5 shadow-sm col-span-2 sm:col-span-1 lg:col-span-2 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] sm:text-[11px] font-semibold text-softGold uppercase">Paid Pax (Jamaah
+                  Terverifikasi)</span>
+                <span class="text-[10px] bg-white/10 px-2.5 py-0.5 rounded-full text-white/85 whitespace-nowrap">Finance
+                  Verified</span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-1.5">
+                <span id="kpi-paid-pax" class="font-heading font-extrabold text-3xl text-white">0</span>
+                <span class="text-xs text-white/75">pax (<span id="kpi-paid-leads">0</span> transaksi)</span>
+              </div>
+              <div class="text-[10px] sm:text-[11px] text-white/70 mt-1.5">Dihitung dari <strong>jumlah pax</strong>
+                yang sudah klik <em>Verifikasi Finance</em> (bukan sekadar status Menang).</div>
+            </div>
+          </div>
+
+          <!-- Breakdown Charts -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Asal Prospek (Source Attribution)</h3>
+              <div id="kpi-source-breakdown" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Distribusi per Lini Bisnis</h3>
+              <div id="kpi-line-breakdown" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Definisi Metrik & Pintasan Uji -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-emeraldBrand/10">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm mb-1.5">Definisi Data & Metrik</h3>
+              <p class="text-xs text-charcoal/75 leading-relaxed">
+                Angka Pengunjung, Klik WhatsApp, Prospek Masuk, Booking, dan Jamaah Terverifikasi dihitung terpisah.
+                Perubahan status menjadi Terkonfirmasi/Booking tidak otomatis menambah jumlah Jamaah Terverifikasi
+                sebelum pembayaran divalidasi oleh tim Keuangan.
+              </p>
+            </div>
+            <div class="lg:col-span-5 bg-lightGreen/70 rounded-2xl p-5 border border-emeraldBrand/15">
+              <h3 class="font-heading font-bold text-deepEmerald text-xs uppercase tracking-wider mb-2.5">Pintasan Uji
+                Alur Demo</h3>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="switchView('umrah')"
+                  class="px-3 py-2 rounded-xl bg-white hover:bg-emeraldBrand hover:text-white text-deepEmerald text-xs font-semibold border border-emeraldBrand/20 transition">+
+                  Uji Umrah</button>
+                <button type="button" onclick="switchView('visa')"
+                  class="px-3 py-2 rounded-xl bg-white hover:bg-emeraldBrand hover:text-white text-deepEmerald text-xs font-semibold border border-emeraldBrand/20 transition">+
+                  Uji Visa</button>
+                <button type="button" onclick="switchView('agen')"
+                  class="px-3 py-2 rounded-xl bg-softGold hover:brightness-95 text-deepEmerald text-xs font-bold transition">+
+                  Uji Daftar Agen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 2: PIPELINE PROSPEK ==================== -->
+        <div id="crm-panel-leads" class="crm-panel hidden space-y-4">
+          <!-- Sub-tab: Daftar Prospek vs Cek Duplikat -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="switchCrmSubtab('leads', 'list')" data-subtab-btn="leads:list"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-deepEmerald text-white transition">Semua Prospek
+              (Live State)</button>
+            <button type="button" onclick="switchCrmSubtab('leads', 'dup')" data-subtab-btn="leads:dup"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen transition">
+              <span>Cek Duplikat</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">1</span>
+            </button>
+          </div>
+
+          <!-- Sub-panel: Daftar Prospek (Live State) -->
+          <div data-subtab-panel="leads:list"
+            class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden">
+            <div
+              class="p-4 sm:p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Daftar Prospek / Leads (Live State)</h3>
+                <p class="text-xs text-charcoal/60 mt-0.5">Assign Sales PIC, ubah status, isi catatan, atur tanggal
+                  follow-up, dan verifikasi Finance secara terpisah.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="crm-filter-line" onchange="renderLeadsTable()" aria-label="Filter lini bisnis"
+                  class="rounded-xl border border-gray-200 bg-lightGreen/50 px-3 py-2 text-xs font-semibold text-deepEmerald">
+                  <option value="all">Semua Lini</option>
+                  <option value="Umrah">Umrah</option>
+                  <option value="Haji Khusus">Haji Khusus</option>
+                  <option value="Visa">Visa</option>
+                </select>
+                <select id="crm-filter-status" onchange="renderLeadsTable()" aria-label="Filter status pipeline"
+                  class="rounded-xl border border-gray-200 bg-lightGreen/50 px-3 py-2 text-xs font-semibold text-deepEmerald">
+                  <option value="all">Semua Status</option>
+                  <option value="Baru">Baru</option>
+                  <option value="Dihubungi">Dihubungi</option>
+                  <option value="Potensial">Potensial</option>
+                  <option value="Follow-up">Follow-up</option>
+                  <option value="Booking">Booking</option>
+                  <option value="Menang">Menang</option>
+                  <option value="Tidak Lanjut">Tidak Lanjut</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Mobile Card View (<= 768px) -->
+            <div id="crm-leads-cards" class="md:hidden p-3 space-y-3 bg-warmWhite/60"></div>
+
+            <!-- Desktop Table View (> 768px) -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[1080px]">
+                <thead class="bg-lightGreen text-deepEmerald text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3 font-bold">Lead ID & Waktu</th>
+                    <th class="px-4 py-3 font-bold">Nama, Kontak & Detail</th>
+                    <th class="px-4 py-3 font-bold">Lini, Produk & Sumber</th>
+                    <th class="px-4 py-3 font-bold">Sales PIC</th>
+                    <th class="px-4 py-3 font-bold">Status Pipeline</th>
+                    <th class="px-4 py-3 font-bold">Catatan & Next Follow-Up</th>
+                    <th class="px-4 py-3 font-bold">Verifikasi Finance</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-leads-tbody" class="divide-y divide-gray-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Cek Duplikat (Contoh UI Statis) -->
+          <div data-subtab-panel="leads:dup" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900">
+              <strong>Aturan Atribusi & Duplikasi:</strong> Lead pertama yang valid berdasarkan waktu server
+              menjadi dasar atribusi. Konflik nomor WhatsApp antar kanal (Direct vs Agen) ditinjau admin dan riwayat
+              perubahan tetap disimpan.
+            </div>
+            <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden">
+              <div class="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-heading font-bold text-deepEmerald text-sm">Antrean Tinjauan Duplikat</h3>
+                  <p class="text-[11px] text-charcoal/60 mt-0.5">Contoh tampilan statis untuk peninjauan konflik klaim
+                    prospek.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">1 Perlu
+                  Tinjauan</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[720px] text-xs">
+                  <thead class="bg-lightGreen text-deepEmerald text-[11px] uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-3 font-bold">No. WhatsApp</th>
+                      <th class="px-4 py-3 font-bold">Entri Pertama (Valid)</th>
+                      <th class="px-4 py-3 font-bold">Entri Duplikat</th>
+                      <th class="px-4 py-3 font-bold">Keterangan</th>
+                      <th class="px-4 py-3 font-bold">Aksi Admin</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    <tr>
+                      <td class="px-4 py-3.5 font-mono font-semibold text-deepEmerald">0812-****-7890</td>
+                      <td class="px-4 py-3.5">
+                        <div class="font-semibold text-deepEmerald">LD-2026-014 • Ahmad Fauzi</div>
+                        <div class="text-[11px] text-charcoal/60">21 Des 2026, 09:15 • Direct (Google / SEO)</div>
+                      </td>
+                      <td class="px-4 py-3.5">
+                        <div class="font-semibold text-amber-800">LD-2026-019 • Ahmad Fauzi</div>
+                        <div class="text-[11px] text-charcoal/60">22 Des 2026, 14:40 • Agen (AG-001)</div>
+                      </td>
+                      <td class="px-4 py-3.5 text-charcoal/70">Nomor WhatsApp sama masuk kembali 29 jam kemudian lewat
+                        input agen.</td>
+                      <td class="px-4 py-3.5">
+                        <div class="flex flex-wrap gap-1.5">
+                          <button type="button"
+                            onclick="showCrmDemoToast('Simulasi: Lead pertama dipertahankan sebagai atribusi valid.')"
+                            class="px-2.5 py-1.5 rounded-lg bg-deepEmerald text-white text-[11px] font-semibold">Tetapkan
+                            Entri Pertama</button>
+                          <button type="button"
+                            onclick="showCrmDemoToast('Simulasi: Riwayat konflik disimpan untuk tinjauan Owner.')"
+                            class="px-2.5 py-1.5 rounded-lg bg-lightGreen text-deepEmerald text-[11px] font-semibold border border-emeraldBrand/20">Eskalasi</button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 3: BOOKING & PEMBAYARAN (CONTOH STATIS) ==================== -->
+        <div id="crm-panel-booking" class="crm-panel hidden space-y-5">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] font-semibold text-charcoal/55 uppercase">Total Booking</div>
+              <div class="font-heading font-extrabold text-2xl text-deepEmerald mt-1">4</div>
+              <div class="text-[10px] text-charcoal/55 mt-1">Contoh data transaksi</div>
+            </div>
+            <div class="bg-amber-50/60 rounded-2xl p-4 border border-amber-200 shadow-sm">
+              <div class="text-[10px] font-semibold text-amber-800 uppercase">Menunggu Cek Finance</div>
+              <div class="font-heading font-extrabold text-2xl text-amber-700 mt-1">2</div>
+              <div class="text-[10px] text-amber-700/80 mt-1">Belum dihitung Paid Pax</div>
+            </div>
+            <div class="bg-deepEmerald text-white rounded-2xl p-4 shadow-sm">
+              <div class="text-[10px] font-semibold text-softGold uppercase">Terverifikasi</div>
+              <div class="font-heading font-extrabold text-xl sm:text-2xl text-white mt-1">Rp 64,5 jt</div>
+              <div class="text-[10px] text-white/75 mt-1">1 transaksi • 2 pax lunas</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] font-semibold text-charcoal/55 uppercase">Batal / Refund</div>
+              <div class="font-heading font-extrabold text-2xl text-red-700 mt-1">1</div>
+              <div class="text-[10px] text-charcoal/55 mt-1">Tercatat dengan alasan</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-lightGreen border border-emeraldBrand/15 text-xs text-charcoal/80">
+            <strong class="text-deepEmerald">Aturan Validasi Pembayaran:</strong> Pembayaran jamaah hanya dikirim ke
+            rekening resmi PT Amirah Indonesia Tour. <em>Paid Pax</em> hanya bertambah setelah Finance memverifikasi
+            transaksi ini. <span class="text-charcoal/55">(Tampilan contoh statis — siap disambungkan ke
+              backend.)</span>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden">
+            <div
+              class="p-4 sm:p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Daftar Booking & Verifikasi Pembayaran</h3>
+                <p class="text-xs text-charcoal/60 mt-0.5">Field minimum: Booking ID, Lead ID, produk, nilai transaksi,
+                  status bayar, tanggal verifikasi Finance, catatan batal/refund.</p>
+              </div>
+              <button type="button"
+                onclick="showCrmDemoToast('Simulasi: Form tambah booking akan dibuka dari prospek berstatus Booking.')"
+                class="px-3.5 py-2 rounded-xl bg-emeraldBrand hover:bg-deepEmerald text-white text-xs font-semibold shrink-0">+
+                Catat Booking</button>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="md:hidden p-3 space-y-3 bg-warmWhite/60 text-xs">
+              <div class="bg-white rounded-xl p-4 border border-gray-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-deepEmerald">BK-2026-001</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Menunggu
+                    Cek</span>
+                </div>
+                <div class="font-semibold text-charcoal">Umrah Syawal Reguler (2 pax) • Lead LD-2026-014</div>
+                <div class="flex items-center justify-between text-[11px] text-charcoal/65">
+                  <span>Nilai: <strong class="text-deepEmerald">Rp 62.000.000</strong></span>
+                  <span>DP: Rp 10.000.000</span>
+                </div>
+                <button type="button"
+                  onclick="showCrmDemoToast('Simulasi: Pembayaran BK-2026-001 ditandai menunggu cek bukti transfer Finance.')"
+                  class="w-full py-2 rounded-lg bg-deepEmerald text-white font-semibold text-[11px]">Verifikasi
+                  Finance</button>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-gray-200 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono font-bold text-deepEmerald">BK-2026-002</span>
+                  <span
+                    class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Lunas</span>
+                </div>
+                <div class="font-semibold text-charcoal">Umrah Plus Turki (2 pax) • Lead LD-2026-011</div>
+                <div class="flex items-center justify-between text-[11px] text-charcoal/65">
+                  <span>Nilai: <strong class="text-deepEmerald">Rp 64.500.000</strong></span>
+                  <span>Verif: 20 Des 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[960px] text-xs">
+                <thead class="bg-lightGreen text-deepEmerald text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3 font-bold">Booking ID & Lead</th>
+                    <th class="px-4 py-3 font-bold">Produk & Pax</th>
+                    <th class="px-4 py-3 font-bold">Nilai Transaksi</th>
+                    <th class="px-4 py-3 font-bold">Status Booking</th>
+                    <th class="px-4 py-3 font-bold">Status Pembayaran</th>
+                    <th class="px-4 py-3 font-bold">Tgl Verifikasi Finance</th>
+                    <th class="px-4 py-3 font-bold">Catatan / Refund</th>
+                    <th class="px-4 py-3 font-bold">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr>
+                    <td class="px-4 py-3.5">
+                      <div class="font-mono font-bold text-deepEmerald">BK-2026-001</div>
+                      <div class="text-[11px] text-charcoal/55">Ref: LD-2026-014</div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <div class="font-semibold text-charcoal">Umrah Reguler 9 Hari</div>
+                      <div class="text-[11px] text-charcoal/60">2 pax • Ahmad Fauzi</div>
+                    </td>
+                    <td class="px-4 py-3.5 font-semibold text-deepEmerald">Rp 62.000.000</td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">Booking</span>
+                    </td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Menunggu Cek
+                        DP</span></td>
+                    <td class="px-4 py-3.5 text-charcoal/50">—</td>
+                    <td class="px-4 py-3.5 text-charcoal/65">Transfer DP Rp 10 jt ke rek. resmi</td>
+                    <td class="px-4 py-3.5">
+                      <button type="button"
+                        onclick="showCrmDemoToast('Simulasi: Finance memverifikasi DP BK-2026-001.')"
+                        class="px-3 py-1.5 rounded-lg bg-deepEmerald hover:bg-emeraldBrand text-white text-[11px] font-semibold">Verifikasi</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3.5">
+                      <div class="font-mono font-bold text-deepEmerald">BK-2026-002</div>
+                      <div class="text-[11px] text-charcoal/55">Ref: LD-2026-011</div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <div class="font-semibold text-charcoal">Umrah Plus Turki 12 Hari</div>
+                      <div class="text-[11px] text-charcoal/60">2 pax • Siti Rahma</div>
+                    </td>
+                    <td class="px-4 py-3.5 font-semibold text-deepEmerald">Rp 64.500.000</td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Menang</span>
+                    </td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Lunas
+                        Terverifikasi</span></td>
+                    <td class="px-4 py-3.5 font-medium text-deepEmerald">20 Des 2026</td>
+                    <td class="px-4 py-3.5 text-charcoal/55">—</td>
+                    <td class="px-4 py-3.5">
+                      <button type="button"
+                        onclick="showCrmDemoToast('Simulasi: Menampilkan ringkasan transaksi BK-2026-002.')"
+                        class="px-3 py-1.5 rounded-lg bg-lightGreen text-deepEmerald border border-emeraldBrand/20 text-[11px] font-semibold">Detail</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3.5">
+                      <div class="font-mono font-bold text-deepEmerald">BK-2026-003</div>
+                      <div class="text-[11px] text-charcoal/55">Ref: LD-2026-016</div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <div class="font-semibold text-charcoal">Visa Turis Saudi</div>
+                      <div class="text-[11px] text-charcoal/60">3 pemohon • Budi Santoso</div>
+                    </td>
+                    <td class="px-4 py-3.5 font-semibold text-deepEmerald">Rp 7.500.000</td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">Booking</span>
+                    </td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Menunggu
+                        Cek</span></td>
+                    <td class="px-4 py-3.5 text-charcoal/50">—</td>
+                    <td class="px-4 py-3.5 text-charcoal/65">Biaya jasa & biaya resmi dipisah</td>
+                    <td class="px-4 py-3.5">
+                      <button type="button"
+                        onclick="showCrmDemoToast('Simulasi: Finance memverifikasi pembayaran BK-2026-003.')"
+                        class="px-3 py-1.5 rounded-lg bg-deepEmerald hover:bg-emeraldBrand text-white text-[11px] font-semibold">Verifikasi</button>
+                    </td>
+                  </tr>
+                  <tr class="bg-red-50/20">
+                    <td class="px-4 py-3.5">
+                      <div class="font-mono font-bold text-deepEmerald">BK-2026-004</div>
+                      <div class="text-[11px] text-charcoal/55">Ref: LD-2026-008</div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <div class="font-semibold text-charcoal">Umrah Reguler 9 Hari</div>
+                      <div class="text-[11px] text-charcoal/60">1 pax • Hendra Wijaya</div>
+                    </td>
+                    <td class="px-4 py-3.5 font-semibold text-charcoal/60 line-through">Rp 31.000.000</td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-[10px] font-bold">Batal</span>
+                    </td>
+                    <td class="px-4 py-3.5"><span
+                        class="px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold">Refund</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-charcoal/55">18 Des 2026</td>
+                    <td class="px-4 py-3.5 text-red-700/90">Jadwal bentrok, penyesuaian komisi dicatat</td>
+                    <td class="px-4 py-3.5">
+                      <button type="button"
+                        onclick="showCrmDemoToast('Simulasi: Menampilkan riwayat pembatalan & refund BK-2026-004.')"
+                        class="px-3 py-1.5 rounded-lg bg-lightGreen text-deepEmerald border border-emeraldBrand/20 text-[11px] font-semibold">Detail</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 4: AGEN & VERIFIKASI ==================== -->
+        <div id="crm-panel-portal" class="crm-panel hidden space-y-5">
+          <div
+            class="p-4 rounded-2xl bg-lightGreen border border-emeraldBrand/15 text-xs text-charcoal/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div><strong class="text-deepEmerald">Kontrol Keagenan & Kontrak 12 Bulan:</strong> Agen langsung ke
+              kantor pusat (tanpa upline/downline). Komisi hanya dihitung dari transaksi tervalidasi Finance dengan
+              persetujuan manajemen.</div>
+            <span
+              class="px-2.5 py-1 rounded-full bg-white border border-emeraldBrand/20 text-[10px] font-bold text-deepEmerald whitespace-nowrap">Portal
+              Mitra Terpisah: Tahap Berikutnya</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left: Simulasi Portal Agen -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-softGold/40 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase text-emeraldBrand">Simulasi Portal Agen</span>
+                  <select id="portal-agent-select" onchange="renderPortalPreview()" aria-label="Pilih akun agen aktif"
+                    class="rounded-xl border border-emeraldBrand/25 bg-lightGreen px-3 py-1.5 text-xs font-semibold text-deepEmerald"></select>
+                </div>
+                <div id="portal-agent-card"></div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h4 class="font-heading font-bold text-deepEmerald text-sm mb-1">Input Prospek via Portal Agen</h4>
+                <p class="text-[11px] text-charcoal/65 mb-3">Simulasi input prospek atas nama agen terpilih untuk
+                  menguji
+                  atribusi dan pencegahan duplikasi.</p>
+                <form onsubmit="submitAgentPortalLead(event)" class="space-y-2.5 text-xs">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input required id="ap-name" type="text" placeholder="Nama calon jamaah *"
+                      class="w-full rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                    <input required id="ap-wa" type="tel" placeholder="No. WhatsApp *"
+                      class="w-full rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <select id="ap-line" aria-label="Pilih produk prospek agen"
+                      class="rounded-xl border border-gray-200 px-3 py-2.5 bg-white focus:ring-2 focus:ring-emeraldBrand focus:outline-none sm:col-span-2"></select>
+                    <input id="ap-pax" type="number" min="1" value="1" placeholder="Pax"
+                      class="rounded-xl border border-gray-200 px-3 py-2.5 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                  </div>
+                  <button type="submit"
+                    class="w-full bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-2.5 rounded-xl transition">Kirim
+                    Lead Atas Nama Agen Ini</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right: Daftar Agen & Verifikasi Admin -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h3 class="font-heading font-bold text-deepEmerald mb-1">Daftar Agen & Verifikasi Admin</h3>
+                <p class="text-xs text-charcoal/60 mb-4">Klik <strong>Setujui & Terbitkan ID</strong> pada agen
+                  Pending untuk menguji verifikasi (menerbitkan Agent ID permanen & kontrak 12 bulan).</p>
+                <div id="agents-list" class="space-y-3 text-xs"></div>
+              </div>
+
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm">
+                <h3 class="font-heading font-bold text-deepEmerald text-sm mb-3">Prospek & Penjualan Tercatat untuk
+                  Agen Terpilih</h3>
+                <div id="portal-agent-leads" class="space-y-2.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Dasar Komisi (Contoh UI Statis) -->
+          <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald text-sm">Dasar Data Komisi & Rekonsiliasi</h3>
+                <p class="text-[11px] text-charcoal/60">Nominal, syarat kelayakan, dan jadwal payout ditetapkan
+                  manajemen (contoh UI statis).</p>
+              </div>
+              <button type="button"
+                onclick="showCrmDemoToast('Simulasi: Ekspor rekap komisi agen untuk persetujuan Owner.')"
+                class="px-3 py-1.5 rounded-xl bg-lightGreen text-deepEmerald text-xs font-semibold border border-emeraldBrand/20">Ekspor
+                Rekap Komisi</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-xl p-3.5 bg-warmWhite border border-gray-200">
+                <div class="text-[10px] text-charcoal/55 uppercase font-semibold">Transaksi Agen Tervalidasi</div>
+                <div class="font-heading font-bold text-lg text-deepEmerald mt-0.5">2 pax</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-warmWhite border border-gray-200">
+                <div class="text-[10px] text-charcoal/55 uppercase font-semibold">Status Review Finance</div>
+                <div class="font-heading font-bold text-lg text-amber-700 mt-0.5">1 menunggu</div>
+              </div>
+              <div class="rounded-xl p-3.5 bg-warmWhite border border-gray-200">
+                <div class="text-[10px] text-charcoal/55 uppercase font-semibold">Penyesuaian Refund / Batal</div>
+                <div class="font-heading font-bold text-lg text-charcoal mt-0.5">0 kasus</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 5: PAKET & LAYANAN (CMS PRODUK) ==================== -->
+        <div id="crm-panel-cms" class="crm-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl bg-lightGreen border border-emeraldBrand/15 text-xs text-charcoal/80">
+            <strong class="text-deepEmerald">Pembagian Hak Akses:</strong> Di sistem produksi, modul ini dikelola akun
+            pribadi (<em>Admin Website</em> / <em>Owner</em>) dengan MFA. Tiga lini bisnis dipisah agar field & alur
+            masing-masing sesuai kebutuhan.
+          </div>
+
+          <!-- Sub-tabs: Umrah / Haji Khusus / Visa -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="switchCrmSubtab('cms', 'umrah')" data-subtab-btn="cms:umrah"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-deepEmerald text-white transition">Paket
+              Umrah</button>
+            <button type="button" onclick="switchCrmSubtab('cms', 'haji')" data-subtab-btn="cms:haji"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen transition">Haji
+              Khusus</button>
+            <button type="button" onclick="switchCrmSubtab('cms', 'visa')" data-subtab-btn="cms:visa"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen transition">Layanan
+              Visa</button>
+          </div>
+
+          <!-- Sub-panel: Paket Umrah -->
+          <div data-subtab-panel="cms:umrah"
+            class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Ubah Paket, Harga & Status Umrah (Tanpa Kode)</h3>
+                <p class="text-[11px] text-charcoal/60 mt-0.5">Ubah nama paket, tanggal keberangkatan, harga kamar
+                  (Quad/Triple/Double), atau status lalu klik <strong>Simpan Paket</strong>.</p>
+              </div>
+              <button type="button" onclick="showCrmDemoToast('Simulasi: Form tambah paket Umrah baru dibuka.')"
+                class="px-3.5 py-2 rounded-xl bg-emeraldBrand hover:bg-deepEmerald text-white text-xs font-semibold">+
+                Tambah Paket</button>
+            </div>
+            <div id="cms-packages-editor" class="space-y-3.5 text-xs"></div>
+          </div>
+
+          <!-- Sub-panel: Haji Khusus (Contoh UI Statis) -->
+          <div data-subtab-panel="cms:haji"
+            class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald">Kelola Program Haji Khusus</h3>
+                <p class="text-[11px] text-charcoal/60 mt-0.5">Terpisah dari template Umrah: fokus komponen biaya,
+                  persyaratan, alur pendaftaran, dan FAQ program.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-lightGreen text-deepEmerald text-[10px] font-bold">Contoh UI
+                Statis</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="rounded-xl p-4 border border-gray-200 bg-warmWhite/60 space-y-2.5">
+                <label class="block font-semibold text-deepEmerald">Nama Program</label>
+                <input type="text" value="Haji Khusus Reguler (Estimasi Resmi)"
+                  class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2">
+                <label class="block font-semibold text-deepEmerald">Komponen Biaya Utama</label>
+                <textarea rows="2"
+                  class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2">Setoran awal pendaftaran, pelunasan sesuai ketentuan resmi, akomodasi Makkah/Madinah & layanan pendamping.</textarea>
+              </div>
+              <div class="rounded-xl p-4 border border-gray-200 bg-warmWhite/60 space-y-2.5">
+                <label class="block font-semibold text-deepEmerald">Status Publikasi</label>
+                <select
+                  class="w-full rounded-xl border border-gray-200 bg-white px-3 py-2 font-semibold text-deepEmerald">
+                  <option selected>Aktif (Tampil di Website)</option>
+                  <option>Draft (Disembunyikan)</option>
+                </select>
+                <label class="block font-semibold text-deepEmerald">Tanggal Pembaruan Terakhir</label>
+                <input type="text" value="23 Desember 2026" readonly
+                  class="w-full rounded-xl border border-gray-200 bg-gray-100 px-3 py-2 text-charcoal/65">
+                <button type="button" onclick="showCrmDemoToast('Simulasi: Perubahan program Haji Khusus disimpan.')"
+                  class="w-full mt-1 bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-2.5 rounded-xl transition">Simpan
+                  Program Haji</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Layanan Visa -->
+          <div data-subtab-panel="cms:visa" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900">
+              <strong>Ketentuan Visa Services:</strong> Biaya jasa dan biaya resmi wajib ditampilkan terpisah. Website
+              tidak boleh menjamin persetujuan visa karena keputusan ada pada otoritas penerbit.
+            </div>
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+              <h3 class="font-heading font-bold text-deepEmerald">Kelola Layanan Visa (Biaya & Status Aktif)</h3>
+              <div id="cms-visa-editor" class="space-y-3 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 6: KONTEN WEBSITE (CMS) ==================== -->
+        <div id="crm-panel-konten" class="crm-panel hidden space-y-5">
+          <!-- Sub-tabs Konten Website -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="switchCrmSubtab('konten', 'medsos')" data-subtab-btn="konten:medsos"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-deepEmerald text-white transition">Medsos &
+              Profil</button>
+            <button type="button" onclick="switchCrmSubtab('konten', 'banner')" data-subtab-btn="konten:banner"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen transition">Banner
+              & SEO</button>
+            <button type="button" onclick="switchCrmSubtab('konten', 'artikel')" data-subtab-btn="konten:artikel"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen transition">Artikel</button>
+            <button type="button" onclick="switchCrmSubtab('konten', 'faq')" data-subtab-btn="konten:faq"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-charcoal hover:bg-lightGreen transition">FAQ,
+              Galeri & Testimoni</button>
+          </div>
+
+          <!-- Sub-panel: Medsos (Dynamic) & Profil Legalitas (Statis) -->
+          <div data-subtab-panel="konten:medsos" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div
+              class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-3">
+              <h3 class="font-heading font-bold text-deepEmerald">Tautan Media Sosial Resmi</h3>
+              <p class="text-xs text-charcoal/60">Admin dapat memperbarui URL 5 akun resmi Amirah (Instagram, Threads,
+                TikTok, Facebook, YouTube) langsung dari panel ini tanpa mengubah kode website.</p>
+              <div id="cms-social-editor" class="space-y-2.5 text-xs"></div>
+              <button type="button" onclick="saveCmsSocials()"
+                class="w-full bg-emeraldBrand hover:bg-deepEmerald text-white font-semibold py-2.5 rounded-xl text-xs transition mt-2 min-h-[42px]">Simpan
+                Perubahan URL Medsos</button>
+            </div>
+            <div
+              class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-3 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-deepEmerald text-sm">Profil, Legalitas & WhatsApp Resmi</h3>
+                <span class="px-2 py-0.5 rounded-full bg-lightGreen text-deepEmerald text-[10px] font-bold">Contoh
+                  Statis</span>
+              </div>
+              <div class="space-y-2.5">
+                <div>
+                  <label class="block font-semibold text-deepEmerald mb-1">Nomor Izin PPIU / PIHK</label>
+                  <input type="text" placeholder="[Nomor Izin Resmi Terverifikasi]"
+                    class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block font-semibold text-deepEmerald mb-1">Nomor WhatsApp Resmi CS</label>
+                  <input type="tel" placeholder="[628xxxxxxxxxx]"
+                    class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:ring-2 focus:ring-emeraldBrand focus:outline-none">
+                </div>
+                <div>
+                  <label class="block font-semibold text-deepEmerald mb-1">Alamat & Jam Operasional Kantor</label>
+                  <textarea rows="2" placeholder="[Alamat kantor resmi PT Amirah Indonesia Tour]"
+                    class="w-full rounded-xl border border-gray-200 px-3 py-2 focus:ring-2 focus:ring-emeraldBrand focus:outline-none"></textarea>
+                </div>
+                <button type="button" onclick="showCrmDemoToast('Simulasi: Perubahan profil & legalitas disimpan.')"
+                  class="w-full bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold py-2.5 rounded-xl transition">Simpan
+                  Profil & Kontak</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Banner & SEO (Statis) -->
+          <div data-subtab-panel="konten:banner"
+            class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4 text-xs">
+            <h3 class="font-heading font-bold text-deepEmerald text-sm">Banner Beranda & Metadata SEO</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-2.5">
+                <label class="block font-semibold text-deepEmerald">Headline Hero Beranda</label>
+                <input type="text" value="Perjalanan Ibadah Nyaman, Transparan, dan Terencana Bersama Amirah"
+                  class="w-full rounded-xl border border-gray-200 px-3 py-2">
+                <label class="block font-semibold text-deepEmerald">Teks CTA Utama</label>
+                <input type="text" value="Konsultasi Paket Umrah"
+                  class="w-full rounded-xl border border-gray-200 px-3 py-2">
+              </div>
+              <div class="space-y-2.5">
+                <label class="block font-semibold text-deepEmerald">SEO Title (Beranda)</label>
+                <input type="text" value="PT Amirah Indonesia Tour — Umrah, Haji Khusus & Visa"
+                  class="w-full rounded-xl border border-gray-200 px-3 py-2">
+                <label class="block font-semibold text-deepEmerald">SEO Meta Description</label>
+                <textarea rows="2"
+                  class="w-full rounded-xl border border-gray-200 px-3 py-2">Informasi paket Umrah, Haji Khusus, dan layanan Visa resmi dengan jadwal serta fasilitas transparan.</textarea>
+              </div>
+            </div>
+            <button type="button" onclick="showCrmDemoToast('Simulasi: Perubahan Banner & SEO disimpan.')"
+              class="px-5 py-2.5 rounded-xl bg-deepEmerald hover:bg-emeraldBrand text-white font-semibold transition">Simpan
+              Banner & SEO</button>
+          </div>
+
+          <!-- Sub-panel: Artikel (Statis) -->
+          <div data-subtab-panel="konten:artikel"
+            class="hidden bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden text-xs">
+            <div class="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between gap-2">
+              <h3 class="font-heading font-bold text-deepEmerald text-sm">Artikel & Edukasi Jamaah</h3>
+              <button type="button" onclick="showCrmDemoToast('Simulasi: Editor artikel baru dibuka.')"
+                class="px-3.5 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">+ Tambah Artikel</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead class="bg-lightGreen text-deepEmerald text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3 font-bold">Judul Artikel</th>
+                    <th class="px-4 py-3 font-bold">Kategori</th>
+                    <th class="px-4 py-3 font-bold">Status</th>
+                    <th class="px-4 py-3 font-bold">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-deepEmerald">Checklist Persiapan Sebelum Berangkat Umrah
+                    </td>
+                    <td class="px-4 py-3">Edukasi Umrah</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Terbit</span>
+                    </td>
+                    <td class="px-4 py-3"><button type="button"
+                        onclick="showCrmDemoToast('Simulasi: Buka editor artikel.')"
+                        class="text-emeraldBrand font-semibold hover:underline">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-deepEmerald">Memahami Perbedaan Haji Khusus dan Reguler</td>
+                    <td class="px-4 py-3">Haji Khusus</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Draft</span>
+                    </td>
+                    <td class="px-4 py-3"><button type="button"
+                        onclick="showCrmDemoToast('Simulasi: Buka editor artikel.')"
+                        class="text-emeraldBrand font-semibold hover:underline">Edit</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel: FAQ, Galeri & Testimoni (Statis) -->
+          <div data-subtab-panel="konten:faq" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900">
+              <strong>Prinsip Kejujuran Konten:</strong> Gunakan hanya foto dokumentasi asli, testimoni berizin, dan
+              legalitas yang dapat dibuktikan.
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm space-y-2">
+                <h4 class="font-heading font-bold text-deepEmerald">FAQ Layanan</h4>
+                <p class="text-charcoal/65">Kelola pertanyaan umum seputar Umrah, Haji Khusus, Visa, dan Kemitraan Agen.
+                </p>
+                <div class="text-emeraldBrand font-semibold pt-1">8 item aktif (contoh)</div>
+                <button type="button" onclick="showCrmDemoToast('Simulasi: Buka pengelola FAQ.')"
+                  class="w-full py-2 rounded-xl bg-lightGreen text-deepEmerald font-semibold border border-emeraldBrand/20">Kelola
+                  FAQ</button>
+              </div>
+              <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm space-y-2">
+                <h4 class="font-heading font-bold text-deepEmerald">Galeri Dokumentasi</h4>
+                <p class="text-charcoal/65">Unggah foto keberangkatan & aktivitas tim yang sudah berizin dan
+                  terkompresi.</p>
+                <div class="text-emeraldBrand font-semibold pt-1">Siap unggah foto asli</div>
+                <button type="button" onclick="showCrmDemoToast('Simulasi: Buka pengelola Galeri.')"
+                  class="w-full py-2 rounded-xl bg-lightGreen text-deepEmerald font-semibold border border-emeraldBrand/20">Kelola
+                  Galeri</button>
+              </div>
+              <div class="bg-white rounded-2xl p-5 border border-emeraldBrand/10 shadow-sm space-y-2">
+                <h4 class="font-heading font-bold text-deepEmerald">Testimoni Jamaah</h4>
+                <p class="text-charcoal/65">Hanya tampilkan ulasan jamaah yang sudah memiliki izin publikasi tertulis.
+                </p>
+                <div class="text-emeraldBrand font-semibold pt-1">Menunggu unggahan asli</div>
+                <button type="button" onclick="showCrmDemoToast('Simulasi: Buka pengelola Testimoni.')"
+                  class="w-full py-2 rounded-xl bg-lightGreen text-deepEmerald font-semibold border border-emeraldBrand/20">Kelola
+                  Testimoni</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 7: LAPORAN & EKSPOR (CONTOH STATIS) ==================== -->
+        <div id="crm-panel-laporan" class="crm-panel hidden space-y-5">
+          <div
+            class="bg-white rounded-2xl p-4 sm:p-5 border border-emeraldBrand/10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-heading font-bold text-deepEmerald text-sm">Rekap Laporan & Ekspor Data</h3>
+              <p class="text-[11px] text-charcoal/60">Evaluasi kinerja sales, sumber UTM, lini bisnis, dan transaksi
+                tervalidasi. <span class="italic">(Angka contoh statis.)</span></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button"
+                onclick="showCrmDemoToast('Simulasi: Menyiapkan file Excel (.xlsx) laporan periode Desember 2026.')"
+                class="px-3.5 py-2 rounded-xl bg-deepEmerald hover:bg-emeraldBrand text-white text-xs font-semibold">Export
+                Excel</button>
+              <button type="button"
+                onclick="showCrmDemoToast('Simulasi: Menyiapkan file PDF ringkasan manajemen Desember 2026.')"
+                class="px-3.5 py-2 rounded-xl bg-lightGreen hover:bg-emeraldBrand/15 text-deepEmerald text-xs font-semibold border border-emeraldBrand/20">Export
+                PDF</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] font-semibold text-charcoal/55 uppercase">Omzet Terverifikasi</div>
+              <div class="font-heading font-extrabold text-xl text-deepEmerald mt-1">Rp 64,5 jt</div>
+              <div class="text-[10px] text-emeraldBrand mt-1">Desember 2026 (simulasi)</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] font-semibold text-charcoal/55 uppercase">Lead → Booking</div>
+              <div class="font-heading font-extrabold text-xl text-deepEmerald mt-1">33%</div>
+              <div class="text-[10px] text-charcoal/55 mt-1">1 dari 3 inquiry</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] font-semibold text-charcoal/55 uppercase">Top Sumber</div>
+              <div class="font-heading font-extrabold text-lg text-deepEmerald mt-1">Google / SEO</div>
+              <div class="text-[10px] text-charcoal/55 mt-1">Atribusi UTM & referral</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emeraldBrand/10 shadow-sm">
+              <div class="text-[10px] font-semibold text-charcoal/55 uppercase">Kontribusi Agen</div>
+              <div class="font-heading font-extrabold text-xl text-deepEmerald mt-1">33%</div>
+              <div class="text-[10px] text-charcoal/55 mt-1">Proporsi inquiry agen</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+            <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden">
+              <div class="p-4 border-b border-gray-100 font-heading font-bold text-deepEmerald text-sm">Performa per
+                Sales PIC (Contoh)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-lightGreen text-deepEmerald text-[10px] uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-2.5 font-bold">Sales PIC</th>
+                      <th class="px-4 py-2.5 font-bold">Lead</th>
+                      <th class="px-4 py-2.5 font-bold">Booking</th>
+                      <th class="px-4 py-2.5 font-bold">Paid Pax</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-deepEmerald">Sales A (Umrah)</td>
+                      <td class="px-4 py-3">2</td>
+                      <td class="px-4 py-3">1</td>
+                      <td class="px-4 py-3 font-bold text-emeraldBrand">2</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-deepEmerald">Admin Visa</td>
+                      <td class="px-4 py-3">1</td>
+                      <td class="px-4 py-3">0</td>
+                      <td class="px-4 py-3">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden">
+              <div class="p-4 border-b border-gray-100 font-heading font-bold text-deepEmerald text-sm">Performa per
+                Sumber / Agen (Contoh)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-lightGreen text-deepEmerald text-[10px] uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-2.5 font-bold">Sumber</th>
+                      <th class="px-4 py-2.5 font-bold">Inquiry</th>
+                      <th class="px-4 py-2.5 font-bold">Paid Pax</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-100">
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-deepEmerald">Google / SEO (Direct)</td>
+                      <td class="px-4 py-3">1</td>
+                      <td class="px-4 py-3 font-bold text-emeraldBrand">2</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-deepEmerald">TikTok / Medsos</td>
+                      <td class="px-4 py-3">1</td>
+                      <td class="px-4 py-3">0</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-semibold text-deepEmerald">Agen / Referral</td>
+                      <td class="px-4 py-3">1</td>
+                      <td class="px-4 py-3">0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 8: USER & HAK AKSES (CONTOH STATIS) ==================== -->
+        <div id="crm-panel-users" class="crm-panel hidden space-y-5">
+          <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden text-xs">
+            <div class="p-4 sm:p-5 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-heading font-bold text-deepEmerald text-sm">Daftar Akun Internal & Keamanan</h3>
+                <p class="text-[11px] text-charcoal/60 mt-0.5">Setiap staf memakai akun pribadi. Data prospek
+                  antar-sales dibatasi sesuai hak akses & akun istimewa memakai MFA.</p>
+              </div>
+              <button type="button" onclick="showCrmDemoToast('Simulasi: Form tambah akun staf baru dibuka.')"
+                class="px-3.5 py-2 rounded-xl bg-emeraldBrand text-white font-semibold">+ Tambah Akun</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead class="bg-lightGreen text-deepEmerald text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-3 font-bold">Nama Akun</th>
+                    <th class="px-4 py-3 font-bold">Peran (Role)</th>
+                    <th class="px-4 py-3 font-bold">Akses Utama</th>
+                    <th class="px-4 py-3 font-bold">MFA</th>
+                    <th class="px-4 py-3 font-bold">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-deepEmerald">Owner / Direksi</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-deepEmerald text-white text-[10px] font-bold">Owner</span>
+                    </td>
+                    <td class="px-4 py-3">Seluruh modul, laporan & Audit Log</td>
+                    <td class="px-4 py-3 text-emeraldBrand font-semibold">Aktif</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Aktif</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-deepEmerald">Admin Website</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-lightGreen text-deepEmerald text-[10px] font-bold">Admin</span>
+                    </td>
+                    <td class="px-4 py-3">Paket, Visa, Konten Website & bagi Sales</td>
+                    <td class="px-4 py-3 text-emeraldBrand font-semibold">Aktif</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Aktif</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-deepEmerald">Sales Internal</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">Sales</span>
+                    </td>
+                    <td class="px-4 py-3">Hanya inquiry yang ditugaskan kepadanya</td>
+                    <td class="px-4 py-3 text-charcoal/55">Opsional</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Aktif</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-deepEmerald">Tim Keuangan</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Finance</span>
+                    </td>
+                    <td class="px-4 py-3">Booking, Verifikasi Bayar & Rekap Komisi</td>
+                    <td class="px-4 py-3 text-emeraldBrand font-semibold">Aktif</td>
+                    <td class="px-4 py-3"><span
+                        class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Aktif</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Matriks Hak Akses -->
+          <div class="bg-white rounded-2xl border border-emeraldBrand/10 shadow-sm overflow-hidden text-xs">
+            <div class="p-4 border-b border-gray-100 font-heading font-bold text-deepEmerald text-sm">Ringkasan Matriks
+              Hak Akses</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-center border-collapse min-w-[600px]">
+                <thead class="bg-lightGreen text-deepEmerald text-[10px] uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-2.5 text-left font-bold">Modul</th>
+                    <th class="px-3 py-2.5 font-bold">Owner</th>
+                    <th class="px-3 py-2.5 font-bold">Admin Web</th>
+                    <th class="px-3 py-2.5 font-bold">Sales</th>
+                    <th class="px-3 py-2.5 font-bold">Finance</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr>
+                    <td class="px-4 py-2.5 text-left font-medium">Dashboard KPI</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-charcoal/35">–</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-left font-medium">Pipeline Prospek</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-emeraldBrand font-bold">Miliknya</td>
+                    <td class="text-charcoal/35">Lihat</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-left font-medium">Booking & Verifikasi Finance</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-charcoal/35">–</td>
+                    <td class="text-charcoal/35">Ajukan</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-left font-medium">Agen & Verifikasi</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-charcoal/35">–</td>
+                    <td class="text-charcoal/35">Komisi</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-left font-medium">CMS Paket & Konten Website</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-charcoal/35">–</td>
+                    <td class="text-charcoal/35">–</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-2.5 text-left font-medium">Laporan, Hak Akses & Audit Log</td>
+                    <td class="text-emeraldBrand font-bold">✓</td>
+                    <td class="text-charcoal/35">–</td>
+                    <td class="text-charcoal/35">–</td>
+                    <td class="text-charcoal/35">Laporan</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PANEL 9: AUDIT LOG ==================== -->
+        <div id="crm-panel-audit" class="crm-panel hidden">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-emeraldBrand/10 shadow-sm space-y-4">
+            <div>
+              <h3 class="font-heading font-bold text-deepEmerald">Audit Trail Aktivitas Sistem (Real-Time)</h3>
+              <p class="text-xs text-charcoal/60 mt-0.5">Mencatat submit form, perubahan CRM, verifikasi Finance &
+                Agen, perubahan CMS, klik WA, UTM & media sosial.</p>
+            </div>
+            <div id="audit-filter-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <button type="button" onclick="setAuditFilter('all')" data-aud="all"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-deepEmerald text-white whitespace-nowrap">Semua</button>
+              <button type="button" onclick="setAuditFilter('LEAD')" data-aud="LEAD"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">LEAD</button>
+              <button type="button" onclick="setAuditFilter('CRM')" data-aud="CRM"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">CRM</button>
+              <button type="button" onclick="setAuditFilter('FINANCE')" data-aud="FINANCE"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">FINANCE</button>
+              <button type="button" onclick="setAuditFilter('AGENT')" data-aud="AGENT"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">AGENT</button>
+              <button type="button" onclick="setAuditFilter('CMS')" data-aud="CMS"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">CMS</button>
+              <button type="button" onclick="setAuditFilter('WA_CLICK')" data-aud="WA_CLICK"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">WA_CLICK</button>
+              <button type="button" onclick="setAuditFilter('SOCIAL')" data-aud="SOCIAL"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">SOCIAL</button>
+              <button type="button" onclick="setAuditFilter('UTM')" data-aud="UTM"
+                class="aud-btn px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-lightGreen text-deepEmerald whitespace-nowrap">UTM</button>
+            </div>
+            <div id="audit-log-list" class="space-y-2 text-xs max-h-[520px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
