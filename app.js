@@ -705,7 +705,7 @@ function renderPackageDetailContent(pkgId) {
           </div>
 
           <div class="bg-white rounded-2xl p-6 border border-emeraldBrand/10 shadow-sm">
-            <h3 class="font-heading font-bold text-deepEmerald text-lg mb-3">Itinerary Perjalanan</h3>
+            <h3 class="font-heading font-bold text-deepEmerald text-lg mb-3">Rencana Perjalanan</h3>
             <ul class="space-y-2.5 text-sm text-charcoal/80">
               ${pkg.itinerary.map(item => `<li class="flex gap-2.5"><span class="text-softGold font-bold">•</span><span>${escapeHtml(item)}</span></li>`).join('')}
             </ul>
